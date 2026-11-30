@@ -1,5 +1,9 @@
 # Dezembro Vermelho: Mito ou Verdade?
 
+**No ar:** https://dezembro-vermelho.vercel.app · Resultados: https://dezembro-vermelho.vercel.app/resultados
+
+QR code para os panfletos: `qrcode.png` (1200px, para impressão) e `qrcode.svg` (vetorial).
+
 Quiz rápido e anônimo sobre HIV, Aids e outras ISTs para a campanha **Dezembro Vermelho**.
 São 10 afirmações, e para cada uma a pessoa escolhe **Mito** ou **Verdade**. No final aparecem a pontuação, a explicação de cada resposta e informações sobre prevenção, sintomas e testagem.
 
