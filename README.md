@@ -13,22 +13,32 @@ As respostas são salvas de forma **anônima** (sem nome, e-mail ou IP) no Supab
 | `resultados.html` | Painel de resultados, com senha |
 | `perguntas.js` | As 10 perguntas e o gabarito (usado pelo site e pela API) |
 | `api/responder.js` | Salva uma participação (`POST /api/responder`) |
-| `api/resultados.js` | Devolve as estatísticas se a senha estiver certa (`POST /api/resultados`) |
-| `supabase/schema.sql` | Tabela, segurança (RLS) e função de estatísticas |
+| `api/resultados.js` | Devolve as estatísticas se a senha estiver certa (`POST /api/resultados`); a senha é conferida pelo banco |
+| `supabase/schema.sql` | Schema isolado, tabelas, funções `dv_*`, permissões e o gabarito usado pelo banco |
 
 ## Como editar as perguntas
 
 Edite o `perguntas.js`. Cada pergunta tem `texto`, `resposta` (`"mito"` ou `"verdade"`) e `explicacao`.
-Se mudar a quantidade de perguntas, ajuste também o número 10 em `supabase/schema.sql`.
+O gabarito também está em `supabase/schema.sql` (o banco calcula os acertos). Se mudar uma resposta, a ordem ou a quantidade de perguntas, atualize o SQL e rode-o de novo.
 Evite mudar a ordem ou o sentido das perguntas depois que a coleta começar.
 
 ## Configuração
 
-1. **Supabase:** no SQL Editor do projeto, rode o conteúdo de `supabase/schema.sql`.
-2. **Vercel:** cadastre as variáveis de ambiente (Settings → Environment Variables ou `npx vercel env add NOME`):
-   - `SUPABASE_URL`: Project Settings → API → Project URL
-   - `SUPABASE_SERVICE_ROLE_KEY`: Project Settings → API Keys → `service_role` ou secret key (**nunca** coloque no código)
-   - `RESULTADOS_SENHA`: a senha da página de resultados
+O quiz usa um projeto Supabase **compartilhado com outro sistema**, então ele fica isolado:
+
+- as tabelas ficam no schema privado `dezembro_vermelho`, que não é exposto pela API;
+- o site usa **só a chave pública** (anon/publishable) e só consegue executar duas funções:
+  `dv_registrar_resposta` (salva uma participação e calcula os acertos no banco) e
+  `dv_estatisticas` (devolve os números, se a senha estiver certa);
+- a **service_role key não é usada** em lugar nenhum, e nenhuma tabela existente é alterada.
+
+Passos:
+
+1. **Supabase:** no SQL Editor, rode o conteúdo de `supabase/schema.sql`.
+2. **Senha da página de resultados:** rode o bloco "DEFINIR A SENHA", que está no final do `schema.sql`, com a senha escolhida. Ela fica guardada no banco como hash bcrypt. Para trocar, é só rodar o bloco de novo.
+3. **Vercel:** cadastre as variáveis de ambiente (Settings → Environment Variables ou `npx vercel env add NOME`):
+   - `SUPABASE_URL`: `https://vgfxjitdlhortgftjejv.supabase.co`
+   - `SUPABASE_ANON_KEY`: Project Settings → API Keys → chave `anon` ou `publishable`
 
 A participação é salva só na primeira vez que o quiz é completado em cada aparelho, para "Refazer" não inflar os números.
 
@@ -48,7 +58,7 @@ O repositório está ligado à Vercel: cada push na branch `main` publica o site
 Antes da coleta de verdade, apague as respostas de teste no SQL Editor do Supabase:
 
 ```sql
-truncate table public.respostas_quiz restart identity;
+truncate table dezembro_vermelho.respostas restart identity;
 ```
 
 Informações baseadas no Ministério da Saúde ([gov.br/aids](https://www.gov.br/aids)).

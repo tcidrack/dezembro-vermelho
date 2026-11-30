@@ -1,18 +1,9 @@
 // POST /api/resultados  { "senha": "..." }
 // Devolve as estatísticas agregadas para a página de resultados (resultados.html).
+// A senha é conferida pelo banco (função dv_estatisticas), não fica na Vercel.
 
-import { createHash, timingSafeEqual } from "node:crypto";
 import { PERGUNTAS } from "../perguntas.js";
-import { supabase, lerCorpo } from "./_supabase.js";
-
-function senhaCorreta(recebida) {
-  const esperada = process.env.RESULTADOS_SENHA;
-  if (!esperada || typeof recebida !== "string") return false;
-  // Compara os hashes para ter o mesmo tamanho e tempo constante
-  const a = createHash("sha256").update(recebida).digest();
-  const b = createHash("sha256").update(esperada).digest();
-  return timingSafeEqual(a, b);
-}
+import { rpc, lerCorpo } from "./_supabase.js";
 
 const pct = (parte, total) => (total ? Math.round((parte / total) * 1000) / 10 : 0);
 
@@ -23,13 +14,22 @@ export default async function handler(req, res) {
     return res.status(405).json({ erro: "Método não permitido" });
   }
 
-  if (!senhaCorreta(lerCorpo(req)?.senha)) {
+  const senha = lerCorpo(req)?.senha;
+  if (typeof senha !== "string" || !senha || senha.length > 200) {
     return res.status(401).json({ erro: "Senha incorreta" });
   }
 
   try {
-    const resposta = await supabase("rpc/estatisticas_quiz", {});
-    const dados = await resposta.json();
+    const r = await rpc("dv_estatisticas", { p_senha: senha });
+    if (!r.ok) {
+      if (r.dados?.message === "senha_incorreta" || r.dados?.code === "28P01") {
+        return res.status(401).json({ erro: "Senha incorreta" });
+      }
+      console.error("Supabase recusou as estatísticas:", r.status, JSON.stringify(r.dados));
+      return res.status(500).json({ erro: "Não foi possível carregar os resultados" });
+    }
+
+    const dados = r.dados || {};
     const total = Number(dados.total) || 0;
 
     const perguntas = PERGUNTAS.map((p, i) => {

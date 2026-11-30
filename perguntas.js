@@ -1,10 +1,11 @@
 // Perguntas do quiz. Este arquivo é usado pelo site (index.html) e pela API
-// (api/responder.js e api/resultados.js), então o gabarito fica em um só lugar.
+// (api/responder.js e api/resultados.js).
 //
 // Para editar: mude o texto, a resposta ("mito" ou "verdade") e a explicação.
-// Atenção: se mudar a QUANTIDADE de perguntas, ajuste também o número 10 em
-// supabase/schema.sql. Se mudar a ORDEM ou o sentido de uma pergunta depois que
-// a coleta começou, os resultados antigos deixam de corresponder.
+// Atenção: o GABARITO também está em supabase/schema.sql (função
+// dv_registrar_resposta), que calcula os acertos no banco. Se mudar uma resposta,
+// a ordem ou a quantidade de perguntas, atualize o SQL e rode-o de novo no Supabase.
+// Evite mudar a ordem ou o sentido das perguntas depois que a coleta começou.
 
 export const PERGUNTAS = [
   {
