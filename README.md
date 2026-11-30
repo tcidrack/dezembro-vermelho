@@ -50,7 +50,7 @@ A participação é salva só na primeira vez que o quiz é completado em cada a
 
 ```
 npx vercel env pull .env.local   # uma vez, baixa as variáveis da Vercel
-npm run dev
+npm start
 ```
 
 Abra http://localhost:3000 (quiz) e http://localhost:3000/resultados (painel).

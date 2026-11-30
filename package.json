@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx --yes vercel dev"
+    "start": "npx --yes vercel dev --listen 3000"
   }
 }
