@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dezembro Vermelho: Mito ou Verdade?</title>
+<meta name="description" content="Teste seus conhecimentos sobre HIV, Aids e outras ISTs. Quiz rápido e anônimo da campanha Dezembro Vermelho.">
+<meta name="theme-color" content="#C8102E">
+<meta property="og:title" content="Dezembro Vermelho: Mito ou Verdade?">
+<meta property="og:description" content="10 perguntas rápidas sobre HIV, Aids e ISTs. Será que você sabe separar o mito da verdade?">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --vermelho: #C8102E;
+    --vermelho-escuro: #9E0B23;
+    --vermelho-claro: #FDECEF;
+    --texto: #1F2328;
+    --texto-suave: #59616B;
+    --fundo: #FFF8F8;
+    --verde: #1E7B3A;
+    --verde-claro: #E6F4EA;
+    --raio: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .tela { display: none; flex: 1; flex-direction: column; }
+  .tela.ativa { display: flex; animation: entrar .3s ease; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .tela.ativa { animation: none; } }
+
+  /* Início */
+  #inicio { justify-content: center; text-align: center; gap: 20px; }
+  .laco { width: 84px; height: auto; margin: 0 auto; }
+  .selo {
+    display: inline-block; align-self: center;
+    background: var(--vermelho); color: #fff;
+    font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); line-height: 1.15; }
+  h1 span { color: var(--vermelho); }
+  .intro { color: var(--texto-suave); font-size: 1.05rem; }
+
+  .btn {
+    display: block; width: 100%;
+    min-height: 56px; padding: 14px 20px;
+    border: 0; border-radius: var(--raio);
+    font: inherit; font-size: 1.1rem; font-weight: 700;
+    cursor: pointer; text-decoration: none; text-align: center;
+    transition: transform .1s ease, background .2s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+  .btn-primario { background: var(--vermelho); color: #fff; }
+  .btn-primario:hover { background: var(--vermelho-escuro); }
+  .btn-secundario { background: #fff; color: var(--vermelho); border: 2px solid var(--vermelho); }
+
+  /* Pergunta */
+  .topo { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--texto-suave); font-size: .95rem; }
+  .barra { height: 8px; background: #F3D3D9; border-radius: 999px; margin: 10px 0 28px; overflow: hidden; }
+  .barra div { height: 100%; background: var(--vermelho); border-radius: 999px; transition: width .3s ease; }
+  .cartao {
+    background: #fff; border-radius: var(--raio);
+    box-shadow: 0 4px 20px rgba(200, 16, 46, .08);
+    padding: 28px 22px; flex: 1; display: flex; flex-direction: column; justify-content: center;
+    border-top: 6px solid var(--vermelho);
+  }
+  .rotulo { color: var(--vermelho); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+  #texto-pergunta { font-size: clamp(1.25rem, 5.2vw, 1.5rem); line-height: 1.35; font-weight: 600; }
+  .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  .opcoes .btn { min-height: 72px; font-size: 1.2rem; letter-spacing: .04em; }
+  .btn-mito { background: #fff; color: var(--texto); border: 2px solid #D0D4D9; }
+  .btn-mito:hover { border-color: var(--texto); }
+  .btn-verdade { background: var(--vermelho); color: #fff; }
+  .btn-verdade:hover { background: var(--vermelho-escuro); }
+  .dica { text-align: center; color: var(--texto-suave); font-size: .9rem; margin-top: 14px; }
+
+  /* Resultado */
+  #resultado { gap: 24px; }
+  .placar { text-align: center; background: #fff; border-radius: var(--raio); padding: 28px 20px; box-shadow: 0 4px 20px rgba(200, 16, 46, .08); }
+  .placar .numero { font-size: 3.4rem; font-weight: 800; color: var(--vermelho); line-height: 1; }
+  .placar .numero small { font-size: 1.4rem; color: var(--texto-suave); font-weight: 700; }
+  .placar h2 { font-size: 1.35rem; margin: 12px 0 6px; }
+  .placar p { color: var(--texto-suave); }
+  h2.secao { font-size: 1.25rem; }
+  .revisao { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .item { background: #fff; border-radius: var(--raio); padding: 16px 18px; border-left: 6px solid var(--verde); }
+  .item.errou { border-left-color: var(--vermelho); }
+  .item .afirmacao { font-weight: 600; margin-bottom: 8px; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: .85rem; }
+  .etiqueta { padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+  .etiqueta.certa { background: var(--verde-claro); color: var(--verde); }
+  .etiqueta.errada { background: var(--vermelho-claro); color: var(--vermelho-escuro); }
+  .etiqueta.gabarito { background: #EEF0F2; color: var(--texto); }
+  .item .explicacao { color: var(--texto-suave); font-size: .95rem; }
+
+  .cuidado { background: var(--vermelho); color: #fff; border-radius: var(--raio); padding: 24px 20px; }
+  .cuidado h2 { font-size: 1.25rem; margin-bottom: 12px; }
+  .cuidado ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .cuidado li { padding-left: 28px; position: relative; }
+  .cuidado li::before { content: "❤"; position: absolute; left: 0; top: 0; }
+  .cuidado strong { font-weight: 800; }
+  .cuidado a { color: #fff; font-weight: 700; }
+  .disque { display: block; margin-top: 18px; background: #fff; color: var(--vermelho) !important; text-decoration: none; text-align: center; border-radius: 12px; padding: 14px; font-size: 1.1rem; }
+
+  .acoes { display: flex; flex-direction: column; gap: 12px; }
+  #aviso-copiado { text-align: center; color: var(--verde); font-weight: 600; min-height: 1.5em; }
+
+  footer { text-align: center; color: var(--texto-suave); font-size: .8rem; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- TELA 1: INÍCIO -->
+  <section id="inicio" class="tela ativa" aria-labelledby="titulo">
+    <svg class="laco" viewBox="0 0 100 140" aria-hidden="true"><path fill="#C8102E" fill-rule="evenodd" d="M50 8C28 8 24 36 35 56L10 124l19 7 21-55 21 55 19-7-25-68C76 36 72 8 50 8Zm0 16c11 0 11 17 5 27l-5 8-5-8c-6-10-6-27 5-27Z"/></svg>
+    <span class="selo">Dezembro Vermelho</span>
+    <h1 id="titulo"><span>Mito</span> ou <span>Verdade?</span></h1>
+    <p class="intro">Teste o que você sabe sobre HIV, Aids e outras infecções sexualmente transmissíveis (ISTs). São 10 perguntas rápidas, e no final você confere as respostas.</p>
+    <button class="btn btn-primario" id="btn-comecar">Começar</button>
+    <p class="dica">O quiz é anônimo: nenhuma resposta é salva ou enviada.</p>
+  </section>
+
+  <!-- TELA 2: PERGUNTA -->
+  <section id="pergunta" class="tela" aria-live="polite">
+    <div class="topo">
+      <span id="contador">Pergunta 1 de 10</span>
+      <span aria-hidden="true">🎗️</span>
+    </div>
+    <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="barra"><div id="barra-preenchida" style="width:10%"></div></div>
+    <div class="cartao">
+      <p class="rotulo">Mito ou verdade?</p>
+      <p id="texto-pergunta"></p>
+    </div>
+    <div class="opcoes">
+      <button class="btn btn-mito" data-resposta="mito">MITO</button>
+      <button class="btn btn-verdade" data-resposta="verdade">VERDADE</button>
+    </div>
+    <p class="dica">As respostas certas aparecem no final.</p>
+  </section>
+
+  <!-- TELA 3: RESULTADO -->
+  <section id="resultado" class="tela">
+    <div class="placar">
+      <div class="numero"><span id="acertos">0</span><small>/10</small></div>
+      <h2 id="titulo-resultado"></h2>
+      <p id="mensagem-resultado"></p>
+    </div>
+
+    <h2 class="secao">Confira as respostas</h2>
+    <ol class="revisao" id="revisao"></ol>
+
+    <div class="cuidado">
+      <h2>Onde se testar e se cuidar</h2>
+      <ul>
+        <li><strong>Teste rápido gratuito</strong> de HIV, sífilis e hepatites B e C na Unidade Básica de Saúde (UBS) ou no Centro de Testagem e Aconselhamento (CTA). O resultado sai em cerca de 30 minutos, com sigilo.</li>
+        <li><strong>PEP:</strong> teve uma situação de risco? Procure um serviço de saúde <strong>em até 72 horas</strong>. Quanto antes, melhor.</li>
+        <li><strong>PrEP:</strong> medicamento que previne o HIV, gratuito pelo SUS. Pergunte na unidade de saúde se ele é indicado para você.</li>
+        <li><strong>Camisinha</strong> (externa e interna) e gel lubrificante são distribuídos gratuitamente nas unidades de saúde.</li>
+        <li><strong>Vacina contra o HPV</strong> e contra a hepatite B: gratuitas no SUS.</li>
+        <li>Mais informações: <a href="https://www.gov.br/aids" target="_blank" rel="noopener">gov.br/aids</a></li>
+      </ul>
+      <a class="disque" href="tel:136">📞 Disque Saúde: 136 (ligação gratuita)</a>
+    </div>
+
+    <div class="acoes">
+      <button class="btn btn-primario" id="btn-compartilhar">Compartilhar o quiz</button>
+      <button class="btn btn-secundario" id="btn-refazer">Refazer o quiz</button>
+      <p id="aviso-copiado" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    Campanha Dezembro Vermelho · Prevenção, testagem e fim do preconceito.<br>
+    Informações baseadas no Ministério da Saúde. Este quiz não substitui orientação profissional.
+  </footer>
+</main>
+
+<script>
+  // ===== PERGUNTAS =====
+  // Para editar: mude o texto, a resposta ("mito" ou "verdade") e a explicação.
+  const PERGUNTAS = [
+    {
+      texto: "HIV e Aids são a mesma coisa.",
+      resposta: "mito",
+      explicacao: "HIV é o vírus. Aids é a doença que pode surgir quando o HIV não é tratado e enfraquece o sistema imunológico. Com tratamento, a pessoa vive com HIV sem desenvolver Aids."
+    },
+    {
+      texto: "Uma pessoa que vive com HIV, faz o tratamento corretamente e tem carga viral indetectável não transmite o vírus por via sexual.",
+      resposta: "verdade",
+      explicacao: "É o princípio Indetectável = Intransmissível (I = I). Com o tratamento em dia e a carga viral indetectável há pelo menos 6 meses, o HIV não é transmitido pelo sexo."
+    },
+    {
+      texto: "É possível pegar HIV por abraço, beijo no rosto, aperto de mão, talheres ou banheiro compartilhado.",
+      resposta: "mito",
+      explicacao: "O HIV não é transmitido pelo convívio social. A transmissão acontece por sexo sem camisinha, compartilhamento de seringas, transfusão de sangue contaminado e da mãe para o bebê sem tratamento."
+    },
+    {
+      texto: "Mosquitos podem transmitir o HIV.",
+      resposta: "mito",
+      explicacao: "O HIV não sobrevive nem se multiplica no mosquito. Picadas de insetos não transmitem o vírus."
+    },
+    {
+      texto: "Só precisa fazer o teste de HIV quem tem sintomas.",
+      resposta: "mito",
+      explicacao: "Uma pessoa pode viver anos com HIV sem nenhum sintoma. Quem tem vida sexual ativa deve se testar regularmente, e sempre depois de uma situação de risco."
+    },
+    {
+      texto: "O SUS oferece testes rápidos gratuitos de HIV, sífilis e hepatites B e C, com resultado em cerca de 30 minutos.",
+      resposta: "verdade",
+      explicacao: "Os testes rápidos são gratuitos, sigilosos e estão disponíveis nas UBS e nos Centros de Testagem e Aconselhamento (CTA)."
+    },
+    {
+      texto: "A sífilis tem cura, e o tratamento é gratuito no SUS.",
+      resposta: "verdade",
+      explicacao: "A sífilis tem cura com penicilina, oferecida gratuitamente pelo SUS. A(s) parceria(s) sexual(is) também precisa(m) ser tratada(s) para evitar a reinfecção."
+    },
+    {
+      texto: "Depois de uma situação de risco, como uma relação sem camisinha, não há nada a fazer além de esperar.",
+      resposta: "mito",
+      explicacao: "Existe a PEP (Profilaxia Pós-Exposição): medicamentos que reduzem o risco de infecção pelo HIV. Ela deve ser iniciada o quanto antes, em até 72 horas, em um serviço de saúde."
+    },
+    {
+      texto: "A PrEP, quando tomada corretamente, previne a infecção pelo HIV.",
+      resposta: "verdade",
+      explicacao: "A PrEP (Profilaxia Pré-Exposição) é um medicamento tomado antes da exposição ao vírus. É gratuita pelo SUS. Ela não protege contra outras ISTs, por isso a camisinha continua importante."
+    },
+    {
+      texto: "Uma gestante que vive com HIV pode ter um bebê sem o vírus se fizer o tratamento e o acompanhamento pré-natal.",
+      resposta: "verdade",
+      explicacao: "Com o tratamento durante a gestação, cuidados no parto e acompanhamento do bebê, a chance de transmissão para a criança cai para menos de 1%."
+    }
+  ];
+
+  // ===== LÓGICA DO QUIZ =====
+  const telas = {
+    inicio: document.getElementById("inicio"),
+    pergunta: document.getElementById("pergunta"),
+    resultado: document.getElementById("resultado")
+  };
+  const total = PERGUNTAS.length;
+  let atual = 0;
+  let respostas = [];
+
+  function mostrarTela(nome) {
+    Object.values(telas).forEach(t => t.classList.remove("ativa"));
+    telas[nome].classList.add("ativa");
+    window.scrollTo({ top: 0 });
+  }
+
+  function mostrarPergunta() {
+    document.getElementById("contador").textContent = `Pergunta ${atual + 1} de ${total}`;
+    document.getElementById("texto-pergunta").textContent = PERGUNTAS[atual].texto;
+    document.getElementById("barra-preenchida").style.width = `${((atual + 1) / total) * 100}%`;
+    document.getElementById("barra").setAttribute("aria-valuenow", atual + 1);
+  }
+
+  function responder(escolha) {
+    respostas[atual] = escolha;
+    atual++;
+    if (atual < total) {
+      mostrarPergunta();
+    } else {
+      mostrarResultado();
+    }
+  }
+
+  function mostrarResultado() {
+    let acertos = 0;
+    const lista = document.getElementById("revisao");
+    lista.innerHTML = "";
+
+    PERGUNTAS.forEach((p, i) => {
+      const acertou = respostas[i] === p.resposta;
+      if (acertou) acertos++;
+
+      const li = document.createElement("li");
+      li.className = "item" + (acertou ? "" : " errou");
+
+      const afirmacao = document.createElement("p");
+      afirmacao.className = "afirmacao";
+      afirmacao.textContent = `${i + 1}. ${p.texto}`;
+
+      const etiquetas = document.createElement("div");
+      etiquetas.className = "etiquetas";
+      const sua = document.createElement("span");
+      sua.className = "etiqueta " + (acertou ? "certa" : "errada");
+      sua.textContent = (acertou ? "✔ " : "✘ ") + "Você: " + rotulo(respostas[i]);
+      etiquetas.appendChild(sua);
+      if (!acertou) {
+        const certa = document.createElement("span");
+        certa.className = "etiqueta gabarito";
+        certa.textContent = "Resposta: " + rotulo(p.resposta);
+        etiquetas.appendChild(certa);
+      }
+
+      const explicacao = document.createElement("p");
+      explicacao.className = "explicacao";
+      explicacao.textContent = p.explicacao;
+
+      li.append(afirmacao, etiquetas, explicacao);
+      lista.appendChild(li);
+    });
+
+    document.getElementById("acertos").textContent = acertos;
+    const [titulo, mensagem] = mensagemPorFaixa(acertos);
+    document.getElementById("titulo-resultado").textContent = titulo;
+    document.getElementById("mensagem-resultado").textContent = mensagem;
+    mostrarTela("resultado");
+  }
+
+  function rotulo(r) { return r === "mito" ? "Mito" : "Verdade"; }
+
+  function mensagemPorFaixa(n) {
+    if (n === total) return ["Parabéns, gabaritou! 🎉", "Você está muito bem informado(a). Compartilhe o quiz e ajude a combater a desinformação e o preconceito."];
+    if (n >= 7) return ["Mandou bem! 👏", "Você sabe bastante sobre o assunto. Confira abaixo as respostas e tire suas dúvidas."];
+    if (n >= 4) return ["Bom começo! 💪", "Ainda existem alguns mitos por aí. Veja as explicações abaixo, informação também é prevenção."];
+    return ["Que bom que você fez o quiz! ❤", "Muita gente acredita nesses mitos. Leia as explicações abaixo: informação é a melhor forma de prevenção."];
+  }
+
+  function reiniciar() {
+    atual = 0;
+    respostas = [];
+    document.getElementById("aviso-copiado").textContent = "";
+    mostrarPergunta();
+    mostrarTela("pergunta");
+  }
+
+  async function compartilhar() {
+    const dados = {
+      title: "Dezembro Vermelho: Mito ou Verdade?",
+      text: "Teste o que você sabe sobre HIV, Aids e ISTs neste quiz rápido e anônimo:",
+      url: location.href.split("#")[0]
+    };
+    const aviso = document.getElementById("aviso-copiado");
+    if (navigator.share) {
+      try { await navigator.share(dados); } catch (e) { /* usuário cancelou */ }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(dados.url);
+      aviso.textContent = "Link copiado! Agora é só colar e enviar.";
+    } catch (e) {
+      aviso.textContent = "Copie o endereço da página para compartilhar.";
+    }
+  }
+
+  document.getElementById("btn-comecar").addEventListener("click", reiniciar);
+  document.getElementById("btn-refazer").addEventListener("click", reiniciar);
+  document.getElementById("btn-compartilhar").addEventListener("click", compartilhar);
+  document.querySelectorAll(".opcoes .btn").forEach(btn =>
+    btn.addEventListener("click", () => responder(btn.dataset.resposta))
+  );
+</script>
+</body>
+</html>
