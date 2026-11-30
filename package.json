@@ -1,7 +1,8 @@
 {
   "name": "dezembro-vermelho",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "npx --yes serve -l 3000 ."
+    "dev": "npx --yes vercel dev"
   }
 }

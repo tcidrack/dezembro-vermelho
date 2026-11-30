@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Resultados · Dezembro Vermelho</title>
+<meta name="theme-color" content="#5A0A1E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --vinho: #4A0716;
+    --vinho-medio: #7A0C22;
+    --vermelho: #C8102E;
+    --coral: #FF6B5B;
+    --rosa-claro: #FFF1F2;
+    --branco: #FFFFFF;
+    --raio: 20px;
+    --sombra: 0 18px 40px rgba(40, 0, 10, .35);
+  }
+  /* Superfície dos gráficos: cartões sempre claros (página com tema fixo da campanha) */
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #FFFFFF;
+    --text-primary: #1F1A1C;
+    --text-secondary: #5E5459;
+    --grid: #ECE6E8;
+    --track: #F6F0F1;
+    --series-1: #C8102E; /* validado: banda de luminosidade, croma e contraste >= 3:1 no branco */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--branco); line-height: 1.5;
+    min-height: 100vh; min-height: 100dvh;
+    background: var(--vinho);
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(circle at 90% 0%, rgba(255, 107, 91, .3), transparent 45%),
+      linear-gradient(165deg, var(--vinho) 0%, var(--vinho-medio) 50%, var(--vermelho) 100%);
+  }
+  main {
+    max-width: 1120px; margin: 0 auto;
+    padding:
+      calc(24px + env(safe-area-inset-top))
+      calc(18px + env(safe-area-inset-right))
+      calc(32px + env(safe-area-inset-bottom))
+      calc(18px + env(safe-area-inset-left));
+  }
+  button, input { font: inherit; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 10px 18px; border: 0; border-radius: 14px;
+    font-weight: 800; cursor: pointer; touch-action: manipulation;
+  }
+  .btn:focus-visible, input:focus-visible { outline: 3px solid #FFD166; outline-offset: 2px; }
+  .btn-claro { background: var(--branco); color: var(--vermelho); }
+  .btn-contorno { background: transparent; color: var(--branco); border: 2px solid rgba(255, 255, 255, .6); }
+  .btn:disabled { opacity: .6; cursor: default; }
+
+  /* Login */
+  #login { min-height: 80vh; display: grid; place-items: center; }
+  .login-cartao { width: 100%; max-width: 400px; background: var(--branco); color: #1F1A1C; border-radius: var(--raio); box-shadow: var(--sombra); padding: 32px 24px; text-align: center; }
+  .login-cartao svg { width: 44px; margin-bottom: 8px; }
+  .login-cartao h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .login-cartao p { color: #5E5459; margin-bottom: 20px; }
+  .login-cartao input { width: 100%; min-height: 52px; border: 2px solid #E2D9DC; border-radius: 14px; padding: 10px 14px; font-size: 16px; margin-bottom: 12px; }
+  .login-cartao .btn { width: 100%; background: var(--vermelho); color: var(--branco); }
+  #erro-login { color: #A00D25; font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+
+  /* Painel */
+  #painel { display: none; }
+  .cabecalho { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .cabecalho .selo { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+  .cabecalho h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.1; font-weight: 900; }
+  .cabecalho .atualizado { opacity: .8; font-size: .9rem; }
+  .cabecalho .botoes { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--surface-1); color: var(--text-primary); border-radius: 18px; padding: 18px 20px; box-shadow: var(--sombra); }
+  .kpi .rotulo { color: var(--text-secondary); font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .kpi .valor { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 900; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .valor small { font-size: .45em; color: var(--text-secondary); font-weight: 700; }
+  .kpi .detalhe { color: var(--text-secondary); font-size: .9rem; margin-top: 4px; }
+  .kpi.alerta { border-top: 6px solid var(--series-1); }
+
+  .grade { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 980px) { .grade { grid-template-columns: 1.6fr 1fr; align-items: start; } }
+
+  .cartao { background: var(--surface-1); color: var(--text-primary); border-radius: var(--raio); box-shadow: var(--sombra); padding: 22px 20px; }
+  .cartao h2 { font-size: 1.15rem; font-weight: 800; }
+  .cartao .subtitulo { color: var(--text-secondary); font-size: .9rem; margin: 2px 0 18px; }
+
+  /* Barras horizontais: % de acerto por pergunta */
+  .linhas { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .linha .titulo-linha { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+  .linha .q { font-weight: 900; color: var(--text-secondary); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .linha .texto { font-weight: 600; font-size: .95rem; }
+  .linha .trilho-wrap { display: flex; align-items: center; gap: 10px; }
+  .linha .trilho { position: relative; flex: 1; height: 14px; background: var(--track); border-radius: 0 4px 4px 0; outline: none; }
+  .linha .trilho:focus-visible { box-shadow: 0 0 0 3px #1F1A1C; }
+  .linha .preenchido { position: absolute; inset: 0 auto 0 0; background: var(--series-1); border-radius: 0 4px 4px 0; transition: width .6s ease; }
+  .linha .marca50 { position: absolute; top: -3px; bottom: -3px; left: 50%; width: 1px; background: #B9AEB2; }
+  .linha .pct { width: 3.6em; text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .linha .info { color: var(--text-secondary); font-size: .85rem; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .selo-alerta { display: inline-flex; align-items: center; gap: 4px; background: var(--rosa-claro); color: #8A1020; font-weight: 800; font-size: .78rem; padding: 2px 8px; border-radius: 999px; }
+  .legenda-50 { color: var(--text-secondary); font-size: .8rem; margin-top: 14px; display: flex; align-items: center; gap: 6px; }
+  .legenda-50::before { content: ""; width: 1px; height: 14px; background: #B9AEB2; }
+
+  /* Histograma de notas */
+  .histograma { position: relative; height: 220px; display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; align-items: end; padding-top: 22px; border-bottom: 1px solid #CFC5C8; }
+  .grade-y { position: absolute; left: 0; right: 0; height: 1px; background: var(--grid); pointer-events: none; }
+  .coluna { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: default; outline: none; }
+  .coluna:focus-visible { box-shadow: 0 0 0 3px #1F1A1C; border-radius: 4px; }
+  .coluna .bar { width: min(70%, 28px); background: var(--series-1); border-radius: 4px 4px 0 0; min-height: 0; transition: height .6s ease; }
+  .coluna .rotulo-topo { position: absolute; font-size: .8rem; font-weight: 800; color: var(--text-primary); padding-bottom: 4px; line-height: 1; }
+  .coluna:hover .bar, .coluna:focus-visible .bar { filter: brightness(1.12); }
+  .eixo-x { display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; text-align: center; color: var(--text-secondary); font-size: .8rem; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .eixo-titulo { text-align: center; color: var(--text-secondary); font-size: .8rem; margin-top: 2px; }
+
+  /* Tabela */
+  details.tabela { margin-top: 18px; }
+  details.tabela summary { cursor: pointer; font-weight: 800; color: var(--series-1); min-height: 44px; display: flex; align-items: center; }
+  .rolagem { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; min-width: 520px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
+  th { color: var(--text-secondary); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .vazio { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
+  .vazio strong { display: block; font-size: 1.2rem; color: var(--text-primary); margin-bottom: 6px; }
+
+  /* Tooltip */
+  #tooltip {
+    position: fixed; z-index: 10; pointer-events: none; display: none;
+    background: #1F1A1C; color: #fff; padding: 8px 12px; border-radius: 10px;
+    font-size: .85rem; line-height: 1.4; max-width: 260px; box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+  }
+  #tooltip strong { display: block; }
+
+  footer { text-align: center; font-size: .8rem; opacity: .75; margin-top: 28px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="viz-root">
+
+  <!-- LOGIN -->
+  <section id="login">
+    <form class="login-cartao" id="form-login">
+      <svg viewBox="0 0 100 140" aria-hidden="true"><path fill="#C8102E" fill-rule="evenodd" d="M50 8C28 8 24 36 35 56L10 124l19 7 21-55 21 55 19-7-25-68C76 36 72 8 50 8Zm0 16c11 0 11 17 5 27l-5 8-5-8c-6-10-6-27 5-27Z"/></svg>
+      <h1>Resultados do quiz</h1>
+      <p>Área restrita. Digite a senha para ver as estatísticas.</p>
+      <label for="senha" class="sr-only" style="position:absolute;left:-9999px">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" placeholder="Senha" required>
+      <button class="btn" type="submit" id="btn-entrar">Entrar</button>
+      <p id="erro-login" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="painel">
+    <div class="cabecalho">
+      <div>
+        <div class="selo">Dezembro Vermelho · Mito ou Verdade?</div>
+        <h1>Resultados do quiz</h1>
+        <div class="atualizado" id="atualizado"></div>
+      </div>
+      <div class="botoes">
+        <button class="btn btn-claro" id="btn-atualizar">↻ Atualizar</button>
+        <button class="btn btn-contorno" id="btn-sair">Sair</button>
+      </div>
+    </div>
+
+    <div id="conteudo"></div>
+  </section>
+
+  <footer>Respostas anônimas, sem nenhum dado pessoal. Trabalho acadêmico · Campanha Dezembro Vermelho.</footer>
+</main>
+
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+  const CHAVE_SENHA = "dv_resultados_senha";
+  const el = (id) => document.getElementById(id);
+  const fmtPct = (n) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+  const fmtNum = (n) => n.toLocaleString("pt-BR");
+  const rotulo = (r) => (r === "mito" ? "Mito" : "Verdade");
+
+  function escapar(texto) {
+    const d = document.createElement("div");
+    d.textContent = texto;
+    return d.innerHTML;
+  }
+
+  async function carregar(senha) {
+    const r = await fetch("/api/resultados", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ senha })
+    });
+    if (r.status === 401) throw new Error("senha");
+    if (!r.ok) throw new Error("servidor");
+    return r.json();
+  }
+
+  async function entrar(senha, silencioso = false) {
+    el("btn-entrar").disabled = true;
+    el("erro-login").textContent = "";
+    try {
+      const dados = await carregar(senha);
+      sessionStorage.setItem(CHAVE_SENHA, senha);
+      el("login").style.display = "none";
+      el("painel").style.display = "block";
+      renderizar(dados);
+    } catch (e) {
+      sessionStorage.removeItem(CHAVE_SENHA);
+      if (!silencioso) {
+        el("erro-login").textContent = e.message === "senha"
+          ? "Senha incorreta."
+          : "Não foi possível carregar os resultados. Tente de novo.";
+      }
+    } finally {
+      el("btn-entrar").disabled = false;
+    }
+  }
+
+  function renderizar(d) {
+    el("atualizado").textContent = "Atualizado em " + new Date(d.atualizado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    const conteudo = el("conteudo");
+
+    if (!d.total) {
+      conteudo.innerHTML = `<div class="cartao vazio"><strong>Ainda não há respostas</strong>Assim que as pessoas responderem ao quiz, os resultados aparecem aqui.</div>`;
+      return;
+    }
+
+    const ordenadas = [...d.perguntas].sort((a, b) => a.pct_acerto - b.pct_acerto);
+    const pior = ordenadas[0];
+    const taxaGeral = d.perguntas.reduce((s, p) => s + p.pct_acerto, 0) / d.perguntas.length;
+    const abaixoMetade = d.perguntas.filter(p => p.pct_acerto < 50).length;
+
+    conteudo.innerHTML = `
+      <div class="kpis">
+        <div class="kpi">
+          <div class="rotulo">Participantes</div>
+          <div class="valor">${fmtNum(d.total)}</div>
+          <div class="detalhe">pessoas responderam ao quiz</div>
+        </div>
+        <div class="kpi">
+          <div class="rotulo">Média de acertos</div>
+          <div class="valor">${d.media.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}<small> / 10</small></div>
+          <div class="detalhe">${fmtPct(taxaGeral)} de acerto geral</div>
+        </div>
+        <div class="kpi">
+          <div class="rotulo">Perguntas com maioria errando</div>
+          <div class="valor">${abaixoMetade}<small> de ${d.perguntas.length}</small></div>
+          <div class="detalhe">menos de 50% de acerto</div>
+        </div>
+        <div class="kpi alerta">
+          <div class="rotulo">⚠ Mais desinformação</div>
+          <div class="valor">${fmtPct(pior.pct_acerto)}</div>
+          <div class="detalhe">acertaram a pergunta ${pior.numero}: “${escapar(pior.texto)}”</div>
+        </div>
+      </div>
+
+      <div class="grade">
+        <div class="cartao">
+          <h2>Acerto por pergunta</h2>
+          <p class="subtitulo">% de pessoas que acertaram, da pergunta mais errada para a mais acertada</p>
+          <ol class="linhas">
+            ${ordenadas.map(p => {
+              const errada = p.resposta === "mito" ? "verdade" : "mito";
+              const pctErrada = p.resposta === "mito" ? p.pct_verdade : p.pct_mito;
+              return `
+              <li class="linha">
+                <div class="titulo-linha"><span class="q">${p.numero}.</span><span class="texto">${escapar(p.texto)}</span></div>
+                <div class="trilho-wrap">
+                  <div class="trilho" tabindex="0"
+                       data-tip="<strong>Pergunta ${p.numero} · resposta certa: ${rotulo(p.resposta)}</strong>${fmtNum(p.mito)} disseram Mito (${fmtPct(p.pct_mito)})<br>${fmtNum(p.verdade)} disseram Verdade (${fmtPct(p.pct_verdade)})"
+                       aria-label="Pergunta ${p.numero}: ${fmtPct(p.pct_acerto)} de acerto">
+                    <div class="marca50" aria-hidden="true"></div>
+                    <div class="preenchido" style="width:0" data-largura="${p.pct_acerto}"></div>
+                  </div>
+                  <span class="pct">${fmtPct(p.pct_acerto)}</span>
+                </div>
+                <div class="info">
+                  <span>Resposta certa: <strong>${rotulo(p.resposta)}</strong></span>
+                  <span>${fmtPct(pctErrada)} responderam ${rotulo(errada)}</span>
+                  ${p.pct_acerto < 50 ? `<span class="selo-alerta">⚠ Maioria errou</span>` : ""}
+                </div>
+              </li>`;
+            }).join("")}
+          </ol>
+          <div class="legenda-50">linha de referência: 50% de acerto</div>
+
+          <details class="tabela">
+            <summary>Ver os números em tabela</summary>
+            <div class="rolagem">
+              <table>
+                <thead><tr><th>#</th><th>Afirmação</th><th>Gabarito</th><th class="num">Mito</th><th class="num">Verdade</th><th class="num">% acerto</th></tr></thead>
+                <tbody>
+                  ${d.perguntas.map(p => `<tr><td>${p.numero}</td><td>${escapar(p.texto)}</td><td>${rotulo(p.resposta)}</td><td class="num">${fmtNum(p.mito)} (${fmtPct(p.pct_mito)})</td><td class="num">${fmtNum(p.verdade)} (${fmtPct(p.pct_verdade)})</td><td class="num"><strong>${fmtPct(p.pct_acerto)}</strong></td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="cartao">
+          <h2>Distribuição das notas</h2>
+          <p class="subtitulo">Quantas pessoas tiveram cada número de acertos</p>
+          ${histograma(d.distribuicao, d.total)}
+          <div class="eixo-x" aria-hidden="true">${d.distribuicao.map(x => `<span>${x.acertos}</span>`).join("")}</div>
+          <div class="eixo-titulo">acertos (de 0 a 10)</div>
+        </div>
+      </div>`;
+
+    // Anima as barras depois de desenhar
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      conteudo.querySelectorAll(".preenchido").forEach(b => (b.style.width = b.dataset.largura + "%"));
+      conteudo.querySelectorAll(".coluna .bar").forEach(b => (b.style.height = b.dataset.altura + "%"));
+    }));
+    ativarTooltips(conteudo);
+  }
+
+  function histograma(dist, total) {
+    const max = Math.max(1, ...dist.map(x => x.quantidade));
+    const maisComum = dist.reduce((a, b) => (b.quantidade > a.quantidade ? b : a), dist[0]);
+    const linhas = [0.5, 1].map(f => `<div class="grade-y" style="bottom:${f * 100 * (198 / 220)}%"></div>`).join("");
+    return `<div class="histograma" role="img" aria-label="Distribuição das notas: ${dist.map(x => `${x.acertos} acertos, ${x.quantidade} pessoas`).join("; ")}">
+      ${linhas}
+      ${dist.map(x => {
+        const pct = total ? (x.quantidade / total) * 100 : 0;
+        const tip = `<strong>${x.acertos} ${x.acertos === 1 ? "acerto" : "acertos"}</strong>${fmtNum(x.quantidade)} ${x.quantidade === 1 ? "pessoa" : "pessoas"} (${fmtPct(Math.round(pct * 10) / 10)})`;
+        const altura = (x.quantidade / max) * 100;
+        const rotuloTopo = x === maisComum && x.quantidade > 0
+          ? `<span class="rotulo-topo" style="bottom:${altura}%">${fmtNum(x.quantidade)}</span>` : "";
+        return `<div class="coluna" tabindex="0" data-tip="${tip.replace(/"/g, "&quot;")}" aria-label="${x.acertos} acertos: ${x.quantidade} pessoas">
+          ${rotuloTopo}<div class="bar" style="height:0" data-altura="${altura}"></div>
+        </div>`;
+      }).join("")}
+    </div>`;
+  }
+
+  // Tooltip para mouse, toque e teclado
+  const tooltip = el("tooltip");
+  function mostrarTip(alvo, x, y) {
+    tooltip.innerHTML = alvo.dataset.tip;
+    tooltip.style.display = "block";
+    const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+    const left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
+    const top = y - h - 14 < 8 ? y + 18 : y - h - 14;
+    tooltip.style.left = left + "px";
+    tooltip.style.top = top + "px";
+  }
+  function esconderTip() { tooltip.style.display = "none"; }
+  function ativarTooltips(raiz) {
+    raiz.querySelectorAll("[data-tip]").forEach(alvo => {
+      alvo.addEventListener("pointermove", e => mostrarTip(alvo, e.clientX, e.clientY));
+      alvo.addEventListener("pointerdown", e => mostrarTip(alvo, e.clientX, e.clientY));
+      alvo.addEventListener("pointerleave", esconderTip);
+      alvo.addEventListener("focus", () => {
+        const r = alvo.getBoundingClientRect();
+        mostrarTip(alvo, r.left + r.width / 2, r.top);
+      });
+      alvo.addEventListener("blur", esconderTip);
+    });
+  }
+  window.addEventListener("scroll", esconderTip, { passive: true });
+
+  el("form-login").addEventListener("submit", e => {
+    e.preventDefault();
+    entrar(el("senha").value);
+  });
+  el("btn-atualizar").addEventListener("click", async () => {
+    const botao = el("btn-atualizar");
+    botao.disabled = true;
+    try {
+      renderizar(await carregar(sessionStorage.getItem(CHAVE_SENHA) || ""));
+    } catch (e) {
+      if (e.message === "senha") el("btn-sair").click();
+      else alert("Não foi possível atualizar. Tente de novo.");
+    } finally {
+      botao.disabled = false;
+    }
+  });
+  el("btn-sair").addEventListener("click", () => {
+    sessionStorage.removeItem(CHAVE_SENHA);
+    el("painel").style.display = "none";
+    el("login").style.display = "";
+    el("senha").value = "";
+  });
+
+  const salva = sessionStorage.getItem(CHAVE_SENHA);
+  if (salva) entrar(salva, true);
+</script>
+</body>
+</html>
