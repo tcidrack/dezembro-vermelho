@@ -2,7 +2,7 @@
 // Arquivos que começam com "_" dentro de api/ não viram rota na Vercel.
 //
 // O quiz usa SÓ a chave pública (anon/publishable). Ela consegue apenas executar
-// as funções dv_registrar_resposta e dv_estatisticas (veja supabase/schema.sql).
+// as funções dv_registrar_resposta e dv_estatisticas (veja supabase/01_schema.sql).
 // Nunca coloque a service_role key aqui: o banco é compartilhado com outro sistema.
 
 function config() {

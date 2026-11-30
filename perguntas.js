@@ -2,7 +2,7 @@
 // (api/responder.js e api/resultados.js).
 //
 // Para editar: mude o texto, a resposta ("mito" ou "verdade") e a explicação.
-// Atenção: o GABARITO também está em supabase/schema.sql (função
+// Atenção: o GABARITO também está em supabase/01_schema.sql (função
 // dv_registrar_resposta), que calcula os acertos no banco. Se mudar uma resposta,
 // a ordem ou a quantidade de perguntas, atualize o SQL e rode-o de novo no Supabase.
 // Evite mudar a ordem ou o sentido das perguntas depois que a coleta começou.

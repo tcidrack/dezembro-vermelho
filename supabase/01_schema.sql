@@ -1,12 +1,13 @@
--- Quiz Dezembro Vermelho: estrutura no Supabase.
+-- Quiz Dezembro Vermelho: estrutura no Supabase (passo 1 de 2)
 --
--- Este banco é compartilhado com outro sistema, por isso o quiz fica ISOLADO:
---   * as tabelas ficam no schema privado "dezembro_vermelho", que NÃO é exposto pela API;
---   * o site usa só a chave pública (anon) e só consegue chamar as duas funções "dv_" abaixo;
---   * nenhuma tabela ou configuração existente é alterada.
+-- Este banco é compartilhado com outro sistema, por isso o quiz fica ISOLADO.
+--   * as tabelas ficam no schema privado dezembro_vermelho, que NÃO é exposto pela API
+--   * o site usa só a chave pública (anon) e só consegue chamar as duas funções dv_ abaixo
+--   * nenhuma tabela ou configuração existente é alterada
 --
--- Como usar: SQL Editor > New query > cole tudo > Run. Pode rodar mais de uma vez.
--- Depois, defina a senha da página de resultados (bloco no final do arquivo).
+-- Como usar: SQL Editor, New query, cole o arquivo inteiro (sem nada selecionado) e clique em Run.
+-- Pode rodar mais de uma vez. Depois rode o 02_senha.sql.
+-- (Evite ponto e vírgula dentro de comentários: o editor do Supabase corta o script neles.)
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -115,20 +116,4 @@ revoke all on function public.dv_estatisticas(text)         from public, anon, a
 grant execute on function public.dv_registrar_resposta(text[]) to anon;
 grant execute on function public.dv_estatisticas(text)         to anon;
 
-
--- =============================================================================
--- DEFINIR (OU TROCAR) A SENHA DA PÁGINA DE RESULTADOS
--- Troque o texto entre aspas, selecione só estas linhas e clique em Run:
---
--- insert into dezembro_vermelho.config (id, senha_hash)
--- values (true, extensions.crypt('TROQUE-ESTA-SENHA', extensions.gen_salt('bf')))
--- on conflict (id) do update set senha_hash = excluded.senha_hash;
---
--- APAGAR AS RESPOSTAS DE TESTE (antes de começar a coleta de verdade):
---
--- truncate table dezembro_vermelho.respostas restart identity;
---
--- VER AS RESPOSTAS DIRETO NO BANCO (opcional):
---
--- select * from dezembro_vermelho.respostas order by criado_em desc;
--- =============================================================================
+select 'Quiz Dezembro Vermelho: estrutura criada' as status;

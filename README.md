@@ -14,12 +14,14 @@ As respostas são salvas de forma **anônima** (sem nome, e-mail ou IP) no Supab
 | `perguntas.js` | As 10 perguntas e o gabarito (usado pelo site e pela API) |
 | `api/responder.js` | Salva uma participação (`POST /api/responder`) |
 | `api/resultados.js` | Devolve as estatísticas se a senha estiver certa (`POST /api/resultados`); a senha é conferida pelo banco |
-| `supabase/schema.sql` | Schema isolado, tabelas, funções `dv_*`, permissões e o gabarito usado pelo banco |
+| `supabase/01_schema.sql` | Schema isolado, tabelas, funções `dv_*`, permissões e o gabarito usado pelo banco |
+| `supabase/02_senha.sql` | Define ou troca a senha da página de resultados |
+| `supabase/manutencao.sql` | Consultas para conferir a estrutura, ver as respostas e apagar os testes |
 
 ## Como editar as perguntas
 
 Edite o `perguntas.js`. Cada pergunta tem `texto`, `resposta` (`"mito"` ou `"verdade"`) e `explicacao`.
-O gabarito também está em `supabase/schema.sql` (o banco calcula os acertos). Se mudar uma resposta, a ordem ou a quantidade de perguntas, atualize o SQL e rode-o de novo.
+O gabarito também está em `supabase/01_schema.sql` (o banco calcula os acertos). Se mudar uma resposta, a ordem ou a quantidade de perguntas, atualize o SQL e rode-o de novo.
 Evite mudar a ordem ou o sentido das perguntas depois que a coleta começar.
 
 ## Configuração
@@ -34,8 +36,10 @@ O quiz usa um projeto Supabase **compartilhado com outro sistema**, então ele f
 
 Passos:
 
-1. **Supabase:** no SQL Editor, rode o conteúdo de `supabase/schema.sql`.
-2. **Senha da página de resultados:** rode o bloco "DEFINIR A SENHA", que está no final do `schema.sql`, com a senha escolhida. Ela fica guardada no banco como hash bcrypt. Para trocar, é só rodar o bloco de novo.
+1. **Supabase:** no SQL Editor, abra uma New query, cole o `supabase/01_schema.sql` inteiro (sem nada selecionado) e clique em Run. Deve aparecer "estrutura criada".
+2. **Senha da página de resultados:** em outra query, rode o `supabase/02_senha.sql` com a senha escolhida. Ela fica guardada no banco como hash bcrypt. Para trocar, é só rodar de novo.
+
+   Não coloque ponto e vírgula dentro de comentários nos arquivos SQL: o editor do Supabase corta o script nesses pontos e dá `syntax error at end of input`.
 3. **Vercel:** cadastre as variáveis de ambiente (Settings → Environment Variables ou `npx vercel env add NOME`):
    - `SUPABASE_URL`: `https://vgfxjitdlhortgftjejv.supabase.co`
    - `SUPABASE_ANON_KEY`: Project Settings → API Keys → chave `anon` ou `publishable`
