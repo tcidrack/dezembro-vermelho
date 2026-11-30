@@ -13,6 +13,14 @@ Abra o `index.html` e procure o array `PERGUNTAS`, no começo do `<script>`. Cad
 - `resposta`: `"mito"` ou `"verdade"`;
 - `explicacao`: o texto que aparece na revisão final.
 
+## Rodar localmente
+
+```
+npm run dev
+```
+
+Depois é só abrir http://localhost:3000 no navegador.
+
 ## Publicação
 
 O repositório está ligado à Vercel. Cada push na branch `main` publica o site automaticamente.
