@@ -1,0 +1,53 @@
+/* Estilo comum dos panfletos. Medidas em mm, com 3mm de sangria em volta. */
+:root {
+  --vinho: #4A0716;
+  --vinho-medio: #7A0C22;
+  --vermelho: #C8102E;
+  --coral: #FF6B5B;
+  --rosa: #FFF1F2;
+  --rosa-borda: #F6CDD3;
+  --texto: #1F1A1C;
+  --texto-suave: #55494E;
+  --sangria: 3mm;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #888; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--texto);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.pagina { position: relative; overflow: hidden; background: #fff; page-break-after: always; break-after: page; margin: 0 auto 10mm; }
+.pagina:last-child { page-break-after: auto; break-after: auto; }
+@media print { html, body { background: none; } .pagina { margin: 0; } }
+@media screen { body { padding: 10mm 0; } }
+
+.fundo-campanha {
+  background:
+    radial-gradient(circle at 88% 4%, rgba(255, 107, 91, .45), transparent 42%),
+    linear-gradient(165deg, var(--vinho) 0%, var(--vinho-medio) 48%, var(--vermelho) 100%);
+  color: #fff;
+}
+.laco path { fill: currentColor; }
+.marca-laco { position: absolute; opacity: .08; color: #fff; transform: rotate(-12deg); pointer-events: none; }
+.selo {
+  display: inline-block; border: .3mm solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .12);
+  border-radius: 99mm; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+}
+.titulo { font-weight: 900; line-height: .98; letter-spacing: -.02em; }
+.titulo .mito { color: var(--coral); }
+.titulo .ou { display: block; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+
+.qr-quadro { background: #fff; border-radius: 4mm; box-shadow: 0 1.5mm 4mm rgba(0, 0, 0, .3); }
+.qr-quadro img { display: block; width: 100%; height: auto; }
+.url { font-weight: 800; letter-spacing: .01em; }
+
+.cabecalho-faixa { background: var(--vermelho); color: #fff; }
+.lista-pontos { list-style: none; }
+.lista-pontos li { position: relative; }
+.lista-pontos li::before {
+  content: ""; position: absolute; left: 0; border-radius: 50%; background: var(--vermelho);
+}
+.local strong { display: block; }
+.icone { display: inline-block; vertical-align: middle; }
+.icone path, .icone circle { fill: currentColor; }

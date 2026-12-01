@@ -193,7 +193,44 @@
   .acoes { display: grid; gap: 12px; }
   #aviso-copiado { text-align: center; font-weight: 700; min-height: 1.5em; }
 
+  /* Onde se testar em Fortaleza */
+  .painel-locais { background: var(--branco); color: var(--texto); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px; }
+  .locais-intro { font-size: .95rem; margin-bottom: 14px; color: var(--texto-suave); }
+  .locais-intro strong { color: var(--texto); }
+  .lista-locais { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .local { display: flex; gap: 12px; align-items: flex-start; background: var(--rosa-claro); border-radius: 14px; padding: 12px 14px; }
+  .local .icone-local { font-size: 1.35rem; line-height: 1.2; flex-shrink: 0; }
+  .local strong { display: block; font-size: 1rem; line-height: 1.3; }
+  .local .endereco { display: block; font-weight: 600; font-size: .92rem; margin-top: 2px; }
+  .local .servicos { display: block; color: var(--texto-suave); font-size: .88rem; margin-top: 2px; }
+  .local .mapa { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; min-height: 36px; padding: 6px 12px; border-radius: 999px; background: var(--branco); color: var(--vermelho); font-weight: 800; font-size: .85rem; text-decoration: none; border: 1.5px solid #F4C5CC; }
+  .local .mapa:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 2px; }
+  .local.destaque { background: #FFF4E5; border: 1.5px solid #FFD8A8; }
+  .telefones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .telefones a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; padding: 8px; border-radius: 14px; background: var(--vermelho); color: var(--branco); text-decoration: none; font-weight: 800; text-align: center; line-height: 1.2; font-size: .95rem; }
+  .telefones a small { font-weight: 600; font-size: .75rem; opacity: .9; }
+  .fonte-locais { font-size: .78rem; color: var(--texto-suave); margin-top: 12px; }
+  .fonte-locais a { color: var(--vermelho); font-weight: 700; }
+  @media (max-width: 359px) { .telefones { grid-template-columns: 1fr; } }
+
+  .link-locais { align-self: center; background: none; border: 0; color: var(--branco); font-weight: 700; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; padding: 10px; min-height: 44px; cursor: pointer; }
+  .link-locais:focus-visible { outline: 3px solid #FFD166; border-radius: 8px; }
+  dialog#dialogo-locais {
+    border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 600px;
+    max-height: 92dvh; border-radius: 22px 22px 0 0; background: var(--branco); color: var(--texto);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, .4);
+  }
+  dialog#dialogo-locais::backdrop { background: rgba(30, 0, 8, .6); }
+  @media (min-width: 640px) { dialog#dialogo-locais { margin: auto; border-radius: 22px; max-height: 88vh; } }
+  .dialogo-topo { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--branco); padding: 16px 18px 10px; border-bottom: 1px solid #F1E4E7; }
+  .dialogo-topo h2 { font-size: 1.15rem; }
+  .dialogo-topo button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--rosa-claro); color: var(--vermelho); font-size: 1.2rem; font-weight: 800; cursor: pointer; }
+  .dialogo-corpo { padding: 14px 18px calc(22px + env(safe-area-inset-bottom)); }
+
   footer { position: relative; z-index: 1; text-align: center; font-size: .8rem; opacity: .75; margin-top: 28px; }
+  .credito { margin-top: 14px; font-size: 11px; font-weight: 500; letter-spacing: .04em; }
+  .credito a { color: inherit; font-weight: 800; text-decoration: none; text-underline-offset: 2px; }
+  .credito a:hover, .credito a:focus-visible { text-decoration: underline; }
 
   /* ===== RESPONSIVO ===== */
   @media (max-width: 359px) {
@@ -236,6 +273,7 @@
       <span class="chip">🔒 Anônimo</span>
     </div>
     <button class="btn btn-claro" id="btn-comecar">Começar o quiz</button>
+    <button class="link-locais" id="btn-locais" type="button">📍 Onde se testar em Fortaleza</button>
     <p class="aviso">As respostas são salvas de forma anônima, sem nenhum dado pessoal, para um trabalho acadêmico.</p>
   </section>
 
@@ -276,6 +314,9 @@
       <h2 id="titulo-resultado"></h2>
       <p id="mensagem-resultado"></p>
     </div>
+
+    <h2 class="secao" id="titulo-locais">📍 Onde se testar em Fortaleza</h2>
+    <div class="painel-locais" data-locais></div>
 
     <h2 class="secao">📋 Confira as respostas</h2>
     <ol class="revisao" id="revisao"></ol>
@@ -323,6 +364,7 @@
             <li><strong>Janela imunológica:</strong> é o tempo entre a infecção e o momento em que o teste consegue detectá-la. No HIV, é de cerca de 30 dias. Se testou logo depois de uma situação de risco, repita o teste depois desse período.</li>
             <li><strong>Resultado positivo?</strong> O tratamento é gratuito pelo SUS, com acompanhamento. Ninguém precisa enfrentar isso sozinho.</li>
           </ul>
+          <p class="nota">Em Fortaleza: veja os endereços em <a href="#titulo-locais">📍 Onde se testar em Fortaleza</a>, logo acima.</p>
         </div>
       </details>
     </div>
@@ -345,8 +387,71 @@
   <footer>
     Campanha Dezembro Vermelho · Prevenção, testagem e fim do preconceito.<br>
     Informações baseadas no Ministério da Saúde. Este quiz não substitui orientação profissional.
+    <p class="credito">Feito por Thalison Cidrack · <a href="https://instagram.com/cidrack.dev" target="_blank" rel="noreferrer">@cidrack.dev</a></p>
   </footer>
 </main>
+
+<!-- Locais de testagem em Fortaleza: usado na tela de resultado e na janela da tela inicial -->
+<template id="tpl-locais">
+  <p class="locais-intro">Teste rápido <strong>gratuito e sigiloso</strong> de HIV, sífilis e hepatites B e C, com resultado em cerca de 30 minutos.</p>
+  <ul class="lista-locais">
+    <li class="local">
+      <span class="icone-local" aria-hidden="true">🏥</span>
+      <div>
+        <strong>Postos de saúde (UBS)</strong>
+        <span class="servicos">Em toda a rede municipal de Fortaleza. Procure o posto mais perto de você.</span>
+        <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=posto+de+sa%C3%BAde+Fortaleza+CE" target="_blank" rel="noopener">🗺️ Postos perto de mim</a>
+      </div>
+    </li>
+    <li class="local destaque">
+      <span class="icone-local" aria-hidden="true">🚨</span>
+      <div>
+        <strong>Hospital São José · 24 horas</strong>
+        <span class="endereco">Rua Nestor Barbosa, 315 · Parquelândia</span>
+        <span class="servicos">Testagem 24h e PEP. Teve uma situação de risco? Vá em até 72 horas.</span>
+        <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Hospital+S%C3%A3o+Jos%C3%A9+Rua+Nestor+Barbosa+315+Parquel%C3%A2ndia+Fortaleza+CE" target="_blank" rel="noopener">🗺️ Ver no mapa</a>
+      </div>
+    </li>
+    <li class="local">
+      <span class="icone-local" aria-hidden="true">🧪</span>
+      <div>
+        <strong>CTA/SAE Emanuel Gomes Pinto</strong>
+        <span class="endereco">Rua Jacinto de Matos, 944 · Jacarecanga</span>
+        <span class="servicos">Centro de Testagem e Aconselhamento: testes, orientação e acompanhamento.</span>
+        <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jacinto+de+Matos+944+Jacarecanga+Fortaleza+CE" target="_blank" rel="noopener">🗺️ Ver no mapa</a>
+      </div>
+    </li>
+    <li class="local">
+      <span class="icone-local" aria-hidden="true">🧪</span>
+      <div>
+        <strong>CTA/SAE Raimundo Ferreira Costa Neto</strong>
+        <span class="endereco">Av. D, 440 · José Walter</span>
+        <span class="servicos">Sem agendamento: teste rápido, PrEP, PEP e tratamento.</span>
+        <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+D+440+Jos%C3%A9+Walter+Fortaleza+CE" target="_blank" rel="noopener">🗺️ Ver no mapa</a>
+      </div>
+    </li>
+    <li class="local">
+      <span class="icone-local" aria-hidden="true">📦</span>
+      <div>
+        <strong>Autoteste de HIV grátis</strong>
+        <span class="servicos">Peça pela plataforma “A Hora é Agora” e receba pelos Correios ou retire no armário digital da <b>Estação Benfica do Metrô</b> (Av. Carapinima, 2087) ou do <b>Terminal da Parangaba</b>.</span>
+      </div>
+    </li>
+  </ul>
+  <div class="telefones">
+    <a href="tel:08002850880">📞 0800 285 0880<small>Fala Fortaleza</small></a>
+    <a href="tel:136">📞 136<small>Disque Saúde</small></a>
+  </div>
+  <p class="fonte-locais">Informações de novembro de 2026 (Prefeitura de Fortaleza e imprensa local). Confirme horários antes de ir no <a href="https://saude.fortaleza.ce.gov.br/inicio-inicio/134-hiv" target="_blank" rel="noopener">Canal Saúde</a>.</p>
+</template>
+
+<dialog id="dialogo-locais" aria-labelledby="titulo-dialogo-locais">
+  <div class="dialogo-topo">
+    <h2 id="titulo-dialogo-locais">📍 Onde se testar em Fortaleza</h2>
+    <button type="button" id="fechar-locais" aria-label="Fechar">✕</button>
+  </div>
+  <div class="dialogo-corpo" data-locais></div>
+</dialog>
 
 <script type="module">
   import { PERGUNTAS } from "./perguntas.js";
@@ -510,6 +615,17 @@
       aviso.textContent = "Copie o endereço da página para compartilhar.";
     }
   }
+
+  // Locais de testagem: o mesmo conteúdo na tela de resultado e na janela da tela inicial
+  const tplLocais = document.getElementById("tpl-locais");
+  document.querySelectorAll("[data-locais]").forEach(alvo => alvo.appendChild(tplLocais.content.cloneNode(true)));
+  const dialogo = document.getElementById("dialogo-locais");
+  document.getElementById("btn-locais").addEventListener("click", () => {
+    if (typeof dialogo.showModal === "function") dialogo.showModal();
+    else dialogo.setAttribute("open", "");
+  });
+  document.getElementById("fechar-locais").addEventListener("click", () => dialogo.close());
+  dialogo.addEventListener("click", e => { if (e.target === dialogo) dialogo.close(); });
 
   document.getElementById("btn-comecar").addEventListener("click", reiniciar);
   document.getElementById("btn-refazer").addEventListener("click", reiniciar);

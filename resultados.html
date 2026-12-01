@@ -143,6 +143,9 @@
   #tooltip strong { display: block; }
 
   footer { text-align: center; font-size: .8rem; opacity: .75; margin-top: 28px; }
+  .credito { margin-top: 12px; font-size: 11px; font-weight: 500; letter-spacing: .04em; }
+  .credito a { color: inherit; font-weight: 800; text-decoration: none; text-underline-offset: 2px; }
+  .credito a:hover, .credito a:focus-visible { text-decoration: underline; }
 
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -180,7 +183,10 @@
     <div id="conteudo"></div>
   </section>
 
-  <footer>Respostas anônimas, sem nenhum dado pessoal. Trabalho acadêmico · Campanha Dezembro Vermelho.</footer>
+  <footer>
+    Respostas anônimas, sem nenhum dado pessoal. Trabalho acadêmico · Campanha Dezembro Vermelho.
+    <p class="credito">Feito por Thalison Cidrack · <a href="https://instagram.com/cidrack.dev" target="_blank" rel="noreferrer">@cidrack.dev</a></p>
+  </footer>
 </main>
 
 <div id="tooltip" role="tooltip"></div>
