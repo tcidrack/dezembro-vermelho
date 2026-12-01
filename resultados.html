@@ -88,10 +88,10 @@
   .kpi .detalhe { color: var(--text-secondary); font-size: .9rem; margin-top: 4px; }
   .kpi.alerta { border-top: 6px solid var(--series-1); }
 
-  .grade { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  @media (min-width: 980px) { .grade { grid-template-columns: 1.6fr 1fr; align-items: start; } }
+  .grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  @media (min-width: 980px) { .grade { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
 
-  .cartao { background: var(--surface-1); color: var(--text-primary); border-radius: var(--raio); box-shadow: var(--sombra); padding: 22px 20px; }
+  .cartao { min-width: 0; background: var(--surface-1); color: var(--text-primary); border-radius: var(--raio); box-shadow: var(--sombra); padding: 22px 20px; }
   .cartao h2 { font-size: 1.15rem; font-weight: 800; }
   .cartao .subtitulo { color: var(--text-secondary); font-size: .9rem; margin: 2px 0 18px; }
 
@@ -123,9 +123,9 @@
   .eixo-titulo { text-align: center; color: var(--text-secondary); font-size: .8rem; margin-top: 2px; }
 
   /* Tabela */
-  details.tabela { margin-top: 18px; }
+  details.tabela { margin-top: 18px; min-width: 0; width: 100%; }
   details.tabela summary { cursor: pointer; font-weight: 800; color: var(--series-1); min-height: 44px; display: flex; align-items: center; }
-  .rolagem { overflow-x: auto; }
+  .rolagem { overflow-x: auto; max-width: 100%; }
   table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; min-width: 520px; }
   th, td { padding: 8px 10px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
   th { color: var(--text-secondary); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
