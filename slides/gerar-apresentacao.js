@@ -273,7 +273,10 @@ async function main() {
   s = pres.addSlide({ masterName: "Claro - titulo", sectionTitle: "Proposta" });
   s.addText("PROPOSTA DE INTERVENÇÃO", { placeholder: "rotulo" });
   s.addText("Ações educativas que acolhem", { placeholder: "title" });
-  s.addText("Objetivo: levar informação qualificada sobre transmissão, prevenção e tratamento, refletir sobre o preconceito e divulgar os direitos das pessoas vivendo com HIV/aids.", { objectName: "Objetivo", x: 0.5, y: 1.35, w: 9, h: 0.6, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+  s.addText([
+    { text: "Objetivo: ", options: { bold: true, color: C.accent1 } },
+    { text: "levar informação qualificada sobre transmissão, prevenção e tratamento, refletir sobre o preconceito e divulgar os direitos das pessoas vivendo com HIV/aids." }
+  ], { objectName: "Objetivo", x: 0.5, y: 1.3, w: 9, h: 0.58, fontSize: 15, color: C.text2, margin: 0, valign: "top", isTextBox: true });
   const metas = [["3", "ações educativas, com 30 participantes ou mais"], ["70%", "reconhecem que discriminar viola direitos"], ["50", "materiais informativos distribuídos"]];
   metas.forEach(([n, t], i) => {
     const y = 2.15 + i * 0.97;
