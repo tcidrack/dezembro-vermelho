@@ -231,19 +231,19 @@ async function main() {
   ];
   numeros.forEach(([n, t], i) => {
     const x = 0.5 + i * 3.1;
-    caixa(s, "Dado " + (i + 1), { x, y: 1.45, w: 2.8, h: 1.65, fill: { color: C.background2 } });
-    s.addText(n, { objectName: "Dado " + (i + 1) + " número", x: x + 0.25, y: 1.6, w: 2.3, h: 0.6, fontFace: THEME.headFontFace, fontSize: 28, color: C.accent1, margin: 0, isTextBox: true });
-    s.addText(t, { objectName: "Dado " + (i + 1) + " texto", x: x + 0.25, y: 2.22, w: 2.35, h: 0.8, fontSize: 11, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+    caixa(s, "Dado " + (i + 1), { x, y: 1.45, w: 2.8, h: 1.3, fill: { color: C.background2 } });
+    s.addText(n, { objectName: "Dado " + (i + 1) + " número", x: x + 0.25, y: 1.57, w: 2.3, h: 0.5, fontFace: THEME.headFontFace, fontSize: 26, color: C.accent1, margin: 0, isTextBox: true });
+    s.addText(t, { objectName: "Dado " + (i + 1) + " texto", x: x + 0.25, y: 2.08, w: 2.35, h: 0.62, fontSize: 11, color: C.text1, margin: 0, valign: "top", isTextBox: true });
   });
-  s.addText("Fontes: Boletim Epidemiológico HIV e Aids 2025 (Ministério da Saúde); Índice de Estigma (UNAIDS, 2019)", { objectName: "Fontes", x: 0.5, y: 3.17, w: 9, h: 0.22, fontSize: 8, italic: true, color: C.accent5, margin: 0, isTextBox: true });
-  caixa(s, "Cartão desinformação", { x: 0.5, y: 3.5, w: 4.4, h: 1.5, fill: { color: C.text2 } });
-  circuloIcone(s, "Ícone conversa", ic.conversa, 0.75, 3.72, 0.5, C.accent1);
-  s.addText("Mitos alimentam o preconceito", { objectName: "Desinformação título", x: 1.4, y: 3.72, w: 3.3, h: 0.5, fontSize: 14, bold: true, color: C.background1, margin: 0, valign: "middle", isTextBox: true });
-  s.addText("“Pega no abraço”, “é de um grupo só”: a desinformação circula rápido nas redes e vira discriminação.", { objectName: "Desinformação texto", x: 0.75, y: 4.3, w: 3.95, h: 0.62, fontSize: 11, color: C.background1, margin: 0, valign: "top", isTextBox: true });
-  caixa(s, "Cartão vivência", { x: 5.1, y: 3.5, w: 4.4, h: 1.5, fill: { color: C.background2 } });
-  circuloIcone(s, "Ícone vivência", ic.semente, 5.35, 3.72, 0.5, C.accent1);
-  s.addText("Vivência no estágio", { objectName: "Vivência título", x: 6.0, y: 3.72, w: 3.3, h: 0.5, fontSize: 14, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true });
-  s.addText("Nos estágios I e II no SAE, vi no dia a dia como a desinformação e o estigma afastam as pessoas dos serviços e dos direitos.", { objectName: "Vivência texto", x: 5.35, y: 4.3, w: 3.95, h: 0.62, fontSize: 11, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+  s.addText("Fontes: Boletim Epidemiológico HIV e Aids 2025 (Ministério da Saúde); Índice de Estigma (UNAIDS, 2019)", { objectName: "Fontes", x: 0.5, y: 2.83, w: 9, h: 0.22, fontSize: 8, italic: true, color: C.accent5, margin: 0, isTextBox: true });
+  caixa(s, "Cartão desinformação", { x: 0.5, y: 3.25, w: 4.4, h: 1.3, fill: { color: C.text2 } });
+  circuloIcone(s, "Ícone conversa", ic.conversa, 0.75, 3.43, 0.44, C.accent1);
+  s.addText("Mitos alimentam o preconceito", { objectName: "Desinformação título", x: 1.35, y: 3.43, w: 3.35, h: 0.44, fontSize: 14, bold: true, color: C.background1, margin: 0, valign: "middle", isTextBox: true });
+  s.addText("“Pega no abraço”, “é de um grupo só”: a desinformação circula rápido nas redes e vira discriminação.", { objectName: "Desinformação texto", x: 0.75, y: 3.97, w: 3.95, h: 0.5, fontSize: 11, color: C.background1, margin: 0, valign: "top", isTextBox: true });
+  caixa(s, "Cartão vivência", { x: 5.1, y: 3.25, w: 4.4, h: 1.3, fill: { color: C.background2 } });
+  circuloIcone(s, "Ícone vivência", ic.semente, 5.35, 3.43, 0.44, C.accent1);
+  s.addText("Vivência no estágio", { objectName: "Vivência título", x: 5.95, y: 3.43, w: 3.35, h: 0.44, fontSize: 14, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true });
+  s.addText("Nos estágios I e II no SAE, vi no dia a dia como a desinformação e o estigma afastam as pessoas dos serviços e dos direitos.", { objectName: "Vivência texto", x: 5.35, y: 3.97, w: 3.95, h: 0.5, fontSize: 11, color: C.text1, margin: 0, valign: "top", isTextBox: true });
   s.addNotes("A escolha do tema vem da vivência nos estágios I e II no SAE: no dia a dia dos atendimentos, a desinformação e o estigma atravessam o acesso aos serviços e a garantia de direitos. Estigma (Goffman, 1988); discriminação (Parker e Aggleton, 2001); infodemia (OPAS, 2020).");
 
   // ===== 4. Importância do tema =====
