@@ -254,17 +254,17 @@ async function main() {
   s = pres.addSlide({ masterName: "Claro - titulo", sectionTitle: "Contexto" });
   s.addText("Qual a importância deste tema", { placeholder: "title" });
   const importancia = [
-    ["Saúde e informação são direitos", "A Constituição de 1988 e a Lei 8.080/1990 garantem o direito à saúde, e informação qualificada faz parte do cuidado.", ic.lei, true],
-    ["Mais que uma questão biomédica", "O HIV/aids é expressão da questão social, com vulnerabilidades individuais, sociais e programáticas (Ayres et al., 2003).", ic.social, false],
-    ["Tratar e prevenir funciona", "Tratamento gratuito no SUS desde 1996, Indetectável = Intransmissível e prevenção combinada: camisinha, testagem, PrEP e PEP.", ic.saude, false],
-    ["Respeito é lei", "Discriminar é crime (Lei 12.984/2014), o sigilo é garantido (Lei 14.289/2022) e o Código de Ética do Serviço Social defende o fim de todo preconceito.", ic.respeito, true]
+    ["Saúde e informação são direitos", "A Constituição de 1988 e a Lei 8.080/1990 garantem a saúde como direito de todos. Ter informação qualificada, em linguagem simples e de fontes oficiais, faz parte desse direito e dá autonomia para cuidar da própria saúde.", ic.lei, true],
+    ["Mais que uma questão biomédica", "O HIV/aids também é expressão da questão social. O estigma se soma a preconceitos de sexualidade, gênero, raça e classe (Parker e Aggleton, 2001), e a vulnerabilidade é individual, social e programática (Ayres et al., 2003).", ic.social, false],
+    ["Tratar e prevenir funciona", "O SUS oferece o tratamento de graça desde 1996 (Lei 9.313/1996). Quem se trata e mantém a carga viral indetectável não transmite o HIV pelo sexo: Indetectável = Intransmissível. A prevenção combinada reúne camisinha, testagem, PrEP e PEP.", ic.saude, false],
+    ["Respeito é lei", "Discriminar pessoas vivendo com HIV é crime (Lei 12.984/2014), e o sigilo do diagnóstico é garantido (Lei 14.289/2022). O Código de Ética do Serviço Social defende os direitos humanos e a eliminação de todas as formas de preconceito.", ic.respeito, true]
   ];
   importancia.forEach(([titulo, texto, img, escuro], i) => {
-    const x = 0.5 + (i % 2) * 4.6, y = 1.45 + Math.floor(i / 2) * 1.85;
-    caixa(s, "Cartão " + titulo, { x, y, w: 4.4, h: 1.65, fill: { color: escuro ? C.text2 : C.background2 } });
-    circuloIcone(s, "Ícone " + titulo, img, x + 0.25, y + 0.25, 0.53, C.accent1);
-    s.addText(titulo, { objectName: titulo + " título", x: x + 0.95, y: y + 0.22, w: 3.3, h: 0.36, fontSize: 15, bold: true, color: escuro ? C.background1 : C.text2, margin: 0, valign: "middle", isTextBox: true });
-    s.addText(texto, { objectName: titulo + " texto", x: x + 0.95, y: y + 0.64, w: 3.3, h: 0.9, fontSize: 11, color: escuro ? C.background1 : C.text1, margin: 0, valign: "top", isTextBox: true });
+    const x = 0.5 + (i % 2) * 4.6, y = 1.32 + Math.floor(i / 2) * 1.88;
+    caixa(s, "Cartão " + titulo, { x, y, w: 4.4, h: 1.78, fill: { color: escuro ? C.text2 : C.background2 } });
+    circuloIcone(s, "Ícone " + titulo, img, x + 0.25, y + 0.16, 0.42, C.accent1);
+    s.addText(titulo, { objectName: titulo + " título", x: x + 0.8, y: y + 0.16, w: 3.4, h: 0.42, fontSize: 14, bold: true, color: escuro ? C.background1 : C.text2, margin: 0, valign: "middle", isTextBox: true });
+    s.addText(texto, { objectName: titulo + " texto", x: x + 0.25, y: y + 0.66, w: 3.95, h: 1.02, fontSize: 11, color: escuro ? C.background1 : C.text1, margin: 0, valign: "top", isTextBox: true });
   });
   s.addNotes("Direito: saúde e informação garantidas pela CF/88 e pela Lei 8.080/1990. Questão social: o HIV/aids não é só biomédico; envolve vulnerabilidades individuais, sociais e programáticas (Ayres et al., 2003). Tratamento: TARV gratuita pelo SUS (Lei 9.313/1996); com carga viral indetectável não há transmissão sexual (I = I); prevenção combinada. Respeito: Lei 12.984/2014 e Lei 14.289/2022; Código de Ética do/a Assistente Social (CFESS, 2012) e Parâmetros para a atuação na saúde (CFESS, 2010).");
 

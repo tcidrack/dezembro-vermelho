@@ -107,12 +107,13 @@
   .duplas p { font-size: 23px; line-height: 1.35; }
 
   /* ---------- 4. importância do tema ---------- */
-  .importancia .conteudo { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 32px; }
-  .imp { display: flex; gap: 30px; padding: 40px 40px 36px; align-items: flex-start; }
-  .imp .bola { width: 84px; height: 84px; }
-  .imp h3 { font-size: 32px; line-height: 1.15; margin-bottom: 14px; }
+  .importancia .conteudo { top: 210px; height: 590px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; }
+  .imp { display: flex; flex-direction: column; gap: 16px; padding: 28px 34px; }
+  .imp .cab { display: flex; align-items: center; gap: 20px; }
+  .imp .bola { width: 64px; height: 64px; }
+  .imp h3 { font-size: 30px; line-height: 1.15; }
   .imp.claro h3 { color: var(--vinho); }
-  .imp p { font-size: 25px; line-height: 1.4; }
+  .imp p { font-size: 22px; line-height: 1.38; }
 
   /* ---------- 5. proposta ---------- */
   .proposta .objetivo { font-size: 29px; line-height: 1.35; margin-top: -16px; }
@@ -285,10 +286,10 @@
   <section class="slide importancia" aria-label="Slide 4: importância do tema">
     <h2 class="titulo">Qual a importância deste tema</h2>
     <div class="conteudo">
-      <div class="cartao escuro imp"><span class="bola"><svg><use href="#i-direitos"/></svg></span><div><h3>Saúde e informação são direitos</h3><p>A Constituição de 1988 e a Lei 8.080/1990 garantem o direito à saúde, e informação qualificada faz parte do cuidado.</p></div></div>
-      <div class="cartao claro imp"><span class="bola"><svg><use href="#i-social"/></svg></span><div><h3>Mais que uma questão biomédica</h3><p>O HIV/aids é expressão da questão social, com vulnerabilidades individuais, sociais e programáticas (Ayres et al., 2003).</p></div></div>
-      <div class="cartao claro imp"><span class="bola"><svg><use href="#i-saude"/></svg></span><div><h3>Tratar e prevenir funciona</h3><p>Tratamento gratuito no SUS desde 1996, Indetectável = Intransmissível e prevenção combinada: camisinha, testagem, PrEP e PEP.</p></div></div>
-      <div class="cartao escuro imp"><span class="bola"><svg><use href="#i-respeito"/></svg></span><div><h3>Respeito é lei</h3><p>Discriminar é crime (Lei 12.984/2014), o sigilo é garantido (Lei 14.289/2022) e o Código de Ética do Serviço Social defende o fim de todo preconceito.</p></div></div>
+      <div class="cartao escuro imp"><div class="cab"><span class="bola"><svg><use href="#i-direitos"/></svg></span><h3>Saúde e informação são direitos</h3></div><p>A Constituição de 1988 e a Lei 8.080/1990 garantem a saúde como direito de todos. Ter informação qualificada, em linguagem simples e de fontes oficiais, faz parte desse direito e dá autonomia para cuidar da própria saúde.</p></div>
+      <div class="cartao claro imp"><div class="cab"><span class="bola"><svg><use href="#i-social"/></svg></span><h3>Mais que uma questão biomédica</h3></div><p>O HIV/aids também é expressão da questão social. O estigma se soma a preconceitos de sexualidade, gênero, raça e classe (Parker e Aggleton, 2001), e a vulnerabilidade é individual, social e programática (Ayres et al., 2003).</p></div>
+      <div class="cartao claro imp"><div class="cab"><span class="bola"><svg><use href="#i-saude"/></svg></span><h3>Tratar e prevenir funciona</h3></div><p>O SUS oferece o tratamento de graça desde 1996 (Lei 9.313/1996). Quem se trata e mantém a carga viral indetectável não transmite o HIV pelo sexo: Indetectável = Intransmissível. A prevenção combinada reúne camisinha, testagem, PrEP e PEP.</p></div>
+      <div class="cartao escuro imp"><div class="cab"><span class="bola"><svg><use href="#i-respeito"/></svg></span><h3>Respeito é lei</h3></div><p>Discriminar pessoas vivendo com HIV é crime (Lei 12.984/2014), e o sigilo do diagnóstico é garantido (Lei 14.289/2022). O Código de Ética do Serviço Social defende os direitos humanos e a eliminação de todas as formas de preconceito.</p></div>
     </div>
     <div class="rodape"><span>Informação que acolhe · Ester Santos</span><span>4</span></div>
   </section>
