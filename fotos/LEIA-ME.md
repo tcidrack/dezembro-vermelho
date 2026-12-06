@@ -1,6 +1,6 @@
 # Fotos da apresentação
 
-**Jeito mais fácil:** abra https://dezembro-vermelho.vercel.app/apresentacao#6 e **clique na moldura** (ou arraste a foto para ela).
+**Jeito mais fácil:** abra https://dezembro-vermelho.vercel.app/apresentacao#7 e **clique na moldura** (ou arraste a foto para ela).
 Escolha a foto e ela aparece na hora. Para tirar, **clique duas vezes na foto**.
 Para trocar, tire a foto e clique de novo na moldura vazia (ou arraste outra foto por cima).
 

@@ -15,8 +15,8 @@ As respostas são salvas de forma **anônima** (sem nome, e-mail ou IP) no Supab
 |---|---|
 | `index.html` | O quiz |
 | `resultados.html` | Painel de resultados, com senha |
-| `apresentacao.html` | Os 7 slides da apresentação do projeto (setas para navegar, F para tela cheia, Ctrl+P salva em PDF). O slide de resultados carrega sozinho, sem senha, por `/api/apresentacao` |
-| `fotos/` | Fotos do slide 6 da apresentação (veja `fotos/LEIA-ME.md`) |
+| `apresentacao.html` | Os 8 slides da apresentação do projeto (setas para navegar, F para tela cheia, Ctrl+P salva em PDF). O slide de resultados carrega sozinho, sem senha, por `/api/apresentacao` |
+| `fotos/` | Fotos do slide 7 da apresentação (veja `fotos/LEIA-ME.md`) |
 | `slides/` | Gerador da versão PowerPoint da apresentação (não vai para o site) |
 | `perguntas.js` | As 10 perguntas e o gabarito (usado pelo site e pela API) |
 | `api/responder.js` | Salva uma participação (`POST /api/responder`) |

@@ -16,7 +16,7 @@ const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const {
   FaHospital, FaHandHoldingHeart, FaUserShield, FaComments, FaQrcode, FaMobileAlt, FaClipboardCheck,
-  FaUserFriends, FaBalanceScale, FaSeedling, FaMapMarkerAlt
+  FaUserFriends, FaBalanceScale, FaSeedling, FaMapMarkerAlt, FaUsers, FaHeartbeat, FaHandshake
 } = require("react-icons/fa");
 
 const AQUI = __dirname;
@@ -111,7 +111,8 @@ async function main() {
     ["hospital", FaHospital, "#FFFFFF"], ["acolhe", FaHandHoldingHeart, "#FFFFFF"], ["sigilo", FaUserShield, "#FFFFFF"],
     ["conversa", FaComments, "#FFFFFF"], ["qr", FaQrcode, "#FFFFFF"], ["celular", FaMobileAlt, "#FFFFFF"],
     ["avalia", FaClipboardCheck, "#FFFFFF"], ["pessoas", FaUserFriends, "#FFFFFF"], ["lei", FaBalanceScale, "#FFFFFF"],
-    ["semente", FaSeedling, "#FFFFFF"], ["pino", FaMapMarkerAlt, "#FFFFFF"]
+    ["semente", FaSeedling, "#FFFFFF"], ["pino", FaMapMarkerAlt, "#FFFFFF"],
+    ["social", FaUsers, "#FFFFFF"], ["saude", FaHeartbeat, "#FFFFFF"], ["respeito", FaHandshake, "#FFFFFF"]
   ]) ic[nome] = await icone(Comp, cor);
 
   const pres = new pptxgen();
@@ -222,8 +223,7 @@ async function main() {
 
   // ===== 3. Por que este tema =====
   s = pres.addSlide({ masterName: "Claro - titulo", sectionTitle: "Contexto" });
-  s.addText("POR QUE ESTE TEMA", { placeholder: "rotulo" });
-  s.addText("O estigma ainda afasta do cuidado", { placeholder: "title" });
+  s.addText("Por que este tema", { placeholder: "title" });
   const numeros = [
     ["1.679.622", "pessoas vivendo com HIV ou aids registradas no Brasil (1980 a set/2025)"],
     ["50.367", "delas no Ceará"],
@@ -240,13 +240,31 @@ async function main() {
   circuloIcone(s, "Ícone conversa", ic.conversa, 0.75, 3.72, 0.5, C.accent1);
   s.addText("Mitos alimentam o preconceito", { objectName: "Desinformação título", x: 1.4, y: 3.72, w: 3.3, h: 0.5, fontSize: 14, bold: true, color: C.background1, margin: 0, valign: "middle", isTextBox: true });
   s.addText("“Pega no abraço”, “é de um grupo só”: a desinformação circula rápido nas redes e vira discriminação.", { objectName: "Desinformação texto", x: 0.75, y: 4.3, w: 3.95, h: 0.62, fontSize: 11, color: C.background1, margin: 0, valign: "top", isTextBox: true });
-  caixa(s, "Cartão direitos", { x: 5.1, y: 3.5, w: 4.4, h: 1.5, fill: { color: C.background2 } });
-  circuloIcone(s, "Ícone lei", ic.lei, 5.35, 3.72, 0.5, C.accent1);
-  s.addText("Informação é direito", { objectName: "Direitos título", x: 6.0, y: 3.72, w: 3.3, h: 0.5, fontSize: 14, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true });
-  s.addText("Discriminar é crime (Lei 12.984/2014) e o sigilo é garantido (Lei 14.289/2022). Indetectável = Intransmissível.", { objectName: "Direitos texto", x: 5.35, y: 4.3, w: 3.95, h: 0.62, fontSize: 11, color: C.text1, margin: 0, valign: "top", isTextBox: true });
+  caixa(s, "Cartão vivência", { x: 5.1, y: 3.5, w: 4.4, h: 1.5, fill: { color: C.background2 } });
+  circuloIcone(s, "Ícone vivência", ic.semente, 5.35, 3.72, 0.5, C.accent1);
+  s.addText("Vivência no estágio", { objectName: "Vivência título", x: 6.0, y: 3.72, w: 3.3, h: 0.5, fontSize: 14, bold: true, color: C.text2, margin: 0, valign: "middle", isTextBox: true });
+  s.addText("Nos estágios I e II no SAE, vi no dia a dia como a desinformação e o estigma afastam as pessoas dos serviços e dos direitos.", { objectName: "Vivência texto", x: 5.35, y: 4.3, w: 3.95, h: 0.62, fontSize: 11, color: C.text1, margin: 0, valign: "top", isTextBox: true });
   s.addNotes("A escolha do tema vem da vivência nos estágios I e II no SAE: no dia a dia dos atendimentos, a desinformação e o estigma atravessam o acesso aos serviços e a garantia de direitos. Estigma (Goffman, 1988); discriminação (Parker e Aggleton, 2001); infodemia (OPAS, 2020).");
 
-  // ===== 4. Proposta =====
+  // ===== 4. Importância do tema =====
+  s = pres.addSlide({ masterName: "Claro - titulo", sectionTitle: "Contexto" });
+  s.addText("Qual a importância deste tema", { placeholder: "title" });
+  const importancia = [
+    ["Saúde e informação são direitos", "A Constituição de 1988 e a Lei 8.080/1990 garantem o direito à saúde, e informação qualificada faz parte do cuidado.", ic.lei, true],
+    ["Mais que uma questão biomédica", "O HIV/aids é expressão da questão social, com vulnerabilidades individuais, sociais e programáticas (Ayres et al., 2003).", ic.social, false],
+    ["Tratar e prevenir funciona", "Tratamento gratuito no SUS desde 1996, Indetectável = Intransmissível e prevenção combinada: camisinha, testagem, PrEP e PEP.", ic.saude, false],
+    ["Respeito é lei", "Discriminar é crime (Lei 12.984/2014), o sigilo é garantido (Lei 14.289/2022) e o Código de Ética do Serviço Social defende o fim de todo preconceito.", ic.respeito, true]
+  ];
+  importancia.forEach(([titulo, texto, img, escuro], i) => {
+    const x = 0.5 + (i % 2) * 4.6, y = 1.45 + Math.floor(i / 2) * 1.85;
+    caixa(s, "Cartão " + titulo, { x, y, w: 4.4, h: 1.65, fill: { color: escuro ? C.text2 : C.background2 } });
+    circuloIcone(s, "Ícone " + titulo, img, x + 0.25, y + 0.25, 0.53, C.accent1);
+    s.addText(titulo, { objectName: titulo + " título", x: x + 0.95, y: y + 0.22, w: 3.3, h: 0.36, fontSize: 15, bold: true, color: escuro ? C.background1 : C.text2, margin: 0, valign: "middle", isTextBox: true });
+    s.addText(texto, { objectName: titulo + " texto", x: x + 0.95, y: y + 0.64, w: 3.3, h: 0.9, fontSize: 11, color: escuro ? C.background1 : C.text1, margin: 0, valign: "top", isTextBox: true });
+  });
+  s.addNotes("Direito: saúde e informação garantidas pela CF/88 e pela Lei 8.080/1990. Questão social: o HIV/aids não é só biomédico; envolve vulnerabilidades individuais, sociais e programáticas (Ayres et al., 2003). Tratamento: TARV gratuita pelo SUS (Lei 9.313/1996); com carga viral indetectável não há transmissão sexual (I = I); prevenção combinada. Respeito: Lei 12.984/2014 e Lei 14.289/2022; Código de Ética do/a Assistente Social (CFESS, 2012) e Parâmetros para a atuação na saúde (CFESS, 2010).");
+
+  // ===== 5. Proposta =====
   pres.addSection({ title: "Proposta" });
   s = pres.addSlide({ masterName: "Claro - titulo", sectionTitle: "Proposta" });
   s.addText("PROPOSTA DE INTERVENÇÃO", { placeholder: "rotulo" });
@@ -276,7 +294,7 @@ async function main() {
   });
   s.addNotes("Etapas: pactuação com a supervisão; materiais com base em fontes oficiais; sala de espera (20 a 30 min); panfletos impressos e com QR code; site com quiz (LGPD: sem nome nem telefone); avaliação e relatório final. Público: usuários e acompanhantes da Policlínica, participação voluntária, sem perguntar sobre condição sorológica.");
 
-  // ===== 5. Resultados =====
+  // ===== 6. Resultados =====
   pres.addSection({ title: "Resultados" });
   s = pres.addSlide({ masterName: "Campanha - titulo", sectionTitle: "Resultados" });
   s.addText("RESULTADOS DO QUIZ", { placeholder: "rotulo" });
@@ -312,14 +330,14 @@ async function main() {
   s.addText(`Respostas anônimas em dezembro-vermelho.vercel.app · dados de ${quando}`, { objectName: "Fonte dos dados", x: 0.5, y: 5.17, w: 7.5, h: 0.3, fontSize: 9, color: C.background1, margin: 0, isTextBox: true });
   s.addNotes(`Total de ${dados.total} participantes, média de ${fmt(dados.media)} acertos em 10. Afirmação com mais desinformação: "${ROTULOS[pior.numero - 1]}" (${fmt(pior.pct_acerto)}% de acerto). Meta 2 do projeto: 70% de compreensão.`);
 
-  // ===== 6. Fotos =====
+  // ===== 7. Fotos =====
   s = pres.addSlide({ masterName: "Claro - fotos", sectionTitle: "Resultados" });
   s.addText("A AÇÃO NA POLICLÍNICA", { placeholder: "rotulo" });
   s.addText("Sala de espera educativa", { placeholder: "title" });
   s.addText("Policlínica Dr. José Eloy · Dezembro Vermelho 2026", { placeholder: "legenda" });
   s.addNotes("Inserir as fotos da ação: clique no ícone de imagem dentro de cada moldura. Evitar fotos em que pacientes possam ser identificados sem autorização.");
 
-  // ===== 7. Obrigada =====
+  // ===== 8. Obrigada =====
   pres.addSection({ title: "Encerramento" });
   s = pres.addSlide({ masterName: "Campanha - capa", sectionTitle: "Encerramento" });
   s.addImage({ objectName: "Laço", data: LACO_BRANCO, x: 0.6, y: 0.85, w: 0.5, h: 0.7, altText: "Laço vermelho" });
