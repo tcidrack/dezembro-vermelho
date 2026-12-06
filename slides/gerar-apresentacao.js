@@ -352,7 +352,7 @@ async function main() {
   s.addText("Informação que acolhe também previne, cuida e garante direitos.", { objectName: "Frase", x: 0.6, y: 2.9, w: 5.2, h: 0.75, fontSize: 18, color: C.background1, margin: 0, valign: "top", isTextBox: true });
   s.addText([
     { text: "Ester Santos da Silva Carneiro", options: { bold: true, breakLine: true } },
-    { text: "Serviço Social · UECE · Site e quiz por Thalison Cidrack" }
+    { text: "Serviço Social · UECE" }
   ], { objectName: "Créditos", x: 0.6, y: 4.5, w: 5.5, h: 0.6, fontSize: 12, color: C.background1, margin: 0, valign: "top", isTextBox: true });
   caixa(s, "Quadro QR", { x: 6.7, y: 1.05, w: 2.6, h: 2.6, rectRadius: 0.18, fill: { color: C.background1 }, shadow: { type: "outer", color: "000000", opacity: 0.3, blur: 10, offset: 3, angle: 90 } });
   s.addImage({ objectName: "QR code do quiz", path: QR, x: 6.85, y: 1.2, w: 2.3, h: 2.3, altText: "QR code para dezembro-vermelho.vercel.app" });
