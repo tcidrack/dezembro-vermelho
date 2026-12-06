@@ -1,6 +1,6 @@
 # Dezembro Vermelho: Mito ou Verdade?
 
-**No ar:** https://dezembro-vermelho.vercel.app · Resultados: https://dezembro-vermelho.vercel.app/resultados
+**No ar:** https://dezembro-vermelho.vercel.app · Resultados: https://dezembro-vermelho.vercel.app/resultados · Apresentação: https://dezembro-vermelho.vercel.app/apresentacao
 
 QR code para os panfletos: `qrcode.png` (1200px, para impressão) e `qrcode.svg` (vetorial).
 
@@ -15,8 +15,12 @@ As respostas são salvas de forma **anônima** (sem nome, e-mail ou IP) no Supab
 |---|---|
 | `index.html` | O quiz |
 | `resultados.html` | Painel de resultados, com senha |
+| `apresentacao.html` | Os 7 slides da apresentação do projeto (setas para navegar, F para tela cheia, Ctrl+P salva em PDF). O slide de resultados carrega sozinho, sem senha, por `/api/apresentacao` |
+| `fotos/` | Fotos do slide 6 da apresentação (veja `fotos/LEIA-ME.md`) |
+| `slides/` | Gerador da versão PowerPoint da apresentação (não vai para o site) |
 | `perguntas.js` | As 10 perguntas e o gabarito (usado pelo site e pela API) |
 | `api/responder.js` | Salva uma participação (`POST /api/responder`) |
+| `api/apresentacao.js` | Números agregados para o slide de resultados (`GET /api/apresentacao`), sem senha; usa `DV_SENHA_RESULTADOS` da Vercel |
 | `api/resultados.js` | Devolve as estatísticas se a senha estiver certa (`POST /api/resultados`); a senha é conferida pelo banco |
 | `supabase/01_schema.sql` | Schema isolado, tabelas, funções `dv_*`, permissões e o gabarito usado pelo banco |
 | `supabase/02_senha.sql` | Define ou troca a senha da página de resultados |
@@ -47,6 +51,7 @@ Passos:
 3. **Vercel:** cadastre as variáveis de ambiente (Settings → Environment Variables ou `npx vercel env add NOME`):
    - `SUPABASE_URL`: `https://vgfxjitdlhortgftjejv.supabase.co`
    - `SUPABASE_ANON_KEY`: Project Settings → API Keys → chave `anon` ou `publishable`
+   - `DV_SENHA_RESULTADOS`: a mesma senha da página `/resultados` (usada só no servidor, para o slide de resultados da apresentação)
 
 A participação é salva só na primeira vez que o quiz é completado em cada aparelho, para "Refazer" não inflar os números.
 

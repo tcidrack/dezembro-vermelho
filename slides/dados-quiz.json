@@ -1,0 +1,153 @@
+{
+  "total": 71,
+  "media": 8.38,
+  "perguntas": [
+    {
+      "numero": 1,
+      "texto": "HIV e Aids são a mesma coisa.",
+      "resposta": "mito",
+      "mito": 56,
+      "verdade": 15,
+      "pct_mito": 78.9,
+      "pct_verdade": 21.1,
+      "pct_acerto": 78.9
+    },
+    {
+      "numero": 2,
+      "texto": "Uma pessoa que vive com HIV, faz o tratamento corretamente e tem carga viral indetectável não transmite o vírus por via sexual.",
+      "resposta": "verdade",
+      "mito": 35,
+      "verdade": 36,
+      "pct_mito": 49.3,
+      "pct_verdade": 50.7,
+      "pct_acerto": 50.7
+    },
+    {
+      "numero": 3,
+      "texto": "É possível pegar HIV por abraço, beijo no rosto, aperto de mão, talheres ou banheiro compartilhado.",
+      "resposta": "mito",
+      "mito": 56,
+      "verdade": 15,
+      "pct_mito": 78.9,
+      "pct_verdade": 21.1,
+      "pct_acerto": 78.9
+    },
+    {
+      "numero": 4,
+      "texto": "Mosquitos podem transmitir o HIV.",
+      "resposta": "mito",
+      "mito": 62,
+      "verdade": 9,
+      "pct_mito": 87.3,
+      "pct_verdade": 12.7,
+      "pct_acerto": 87.3
+    },
+    {
+      "numero": 5,
+      "texto": "Só precisa fazer o teste de HIV quem tem sintomas.",
+      "resposta": "mito",
+      "mito": 68,
+      "verdade": 3,
+      "pct_mito": 95.8,
+      "pct_verdade": 4.2,
+      "pct_acerto": 95.8
+    },
+    {
+      "numero": 6,
+      "texto": "O SUS oferece testes rápidos gratuitos de HIV, sífilis e hepatites B e C, com resultado em cerca de 30 minutos.",
+      "resposta": "verdade",
+      "mito": 5,
+      "verdade": 66,
+      "pct_mito": 7,
+      "pct_verdade": 93,
+      "pct_acerto": 93
+    },
+    {
+      "numero": 7,
+      "texto": "A sífilis tem cura, e o tratamento é gratuito no SUS.",
+      "resposta": "verdade",
+      "mito": 9,
+      "verdade": 62,
+      "pct_mito": 12.7,
+      "pct_verdade": 87.3,
+      "pct_acerto": 87.3
+    },
+    {
+      "numero": 8,
+      "texto": "Depois de uma situação de risco, como uma relação sem camisinha, não há nada a fazer além de esperar.",
+      "resposta": "mito",
+      "mito": 64,
+      "verdade": 7,
+      "pct_mito": 90.1,
+      "pct_verdade": 9.9,
+      "pct_acerto": 90.1
+    },
+    {
+      "numero": 9,
+      "texto": "A PrEP, quando tomada corretamente, previne a infecção pelo HIV.",
+      "resposta": "verdade",
+      "mito": 10,
+      "verdade": 61,
+      "pct_mito": 14.1,
+      "pct_verdade": 85.9,
+      "pct_acerto": 85.9
+    },
+    {
+      "numero": 10,
+      "texto": "Uma gestante que vive com HIV pode ter um bebê sem o vírus se fizer o tratamento e o acompanhamento pré-natal.",
+      "resposta": "verdade",
+      "mito": 7,
+      "verdade": 64,
+      "pct_mito": 9.9,
+      "pct_verdade": 90.1,
+      "pct_acerto": 90.1
+    }
+  ],
+  "distribuicao": [
+    {
+      "acertos": 0,
+      "quantidade": 0
+    },
+    {
+      "acertos": 1,
+      "quantidade": 0
+    },
+    {
+      "acertos": 2,
+      "quantidade": 0
+    },
+    {
+      "acertos": 3,
+      "quantidade": 0
+    },
+    {
+      "acertos": 4,
+      "quantidade": 1
+    },
+    {
+      "acertos": 5,
+      "quantidade": 2
+    },
+    {
+      "acertos": 6,
+      "quantidade": 7
+    },
+    {
+      "acertos": 7,
+      "quantidade": 6
+    },
+    {
+      "acertos": 8,
+      "quantidade": 16
+    },
+    {
+      "acertos": 9,
+      "quantidade": 21
+    },
+    {
+      "acertos": 10,
+      "quantidade": 18
+    }
+  ],
+  "atualizado_em": "2026-12-06T01:40:58.983Z"
+}

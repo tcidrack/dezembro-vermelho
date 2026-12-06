@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Informação que acolhe · Apresentação</title>
+<meta name="theme-color" content="#4A0716">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  /* Mesma identidade do quiz e dos panfletos. O palco tem 1600 x 900 px (16:9) e é escalado para caber na tela. */
+  :root {
+    --vinho: #4A0716;
+    --vinho-medio: #7A0C22;
+    --vermelho: #C8102E;
+    --coral: #FF6B5B;
+    --rosa: #FFF1F2;
+    --rosa-borda: #F6CDD3;
+    --texto: #1F1A1C;
+    --texto-suave: #55494E;
+    --branco: #FFFFFF;
+    --escala: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: #1A0208; color: var(--texto); overflow: hidden;
+    -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  button, input { font: inherit; }
+  [hidden] { display: none !important; }
+
+  /* ---------- palco ---------- */
+  .palco {
+    position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
+    transform: translate(-50%, -50%) scale(var(--escala)); transform-origin: center;
+  }
+  .slide {
+    position: absolute; inset: 0; overflow: hidden; background: var(--branco);
+    display: none; padding: 0 80px;
+  }
+  .slide.ativo { display: block; animation: entra .35s ease; }
+  @keyframes entra { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .slide.ativo { animation: none; } }
+
+  .campanha {
+    background:
+      radial-gradient(ellipse 50% 90% at 88% 4%, rgba(255, 107, 91, .45), transparent 84%),
+      linear-gradient(165deg, var(--vinho) 0%, var(--vinho-medio) 48%, var(--vermelho) 100%);
+    color: var(--branco);
+  }
+  .marca-laco { position: absolute; width: 690px; right: -260px; top: 88px; fill: rgba(255, 255, 255, .08); pointer-events: none; }
+  .laco { fill: currentColor; }
+
+  /* títulos dos slides de conteúdo */
+  .rotulo { position: absolute; left: 80px; top: 51px; font-size: 22px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--vermelho); }
+  .campanha .rotulo { color: var(--coral); }
+  .titulo { position: absolute; left: 80px; right: 80px; top: 92px; font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif; font-weight: 900; font-size: 66px; line-height: 1.1; color: var(--vinho); letter-spacing: -.01em; }
+  .campanha .titulo { color: var(--branco); }
+  .conteudo { position: absolute; left: 80px; right: 80px; top: 232px; height: 572px; }
+  .rodape { position: absolute; left: 80px; right: 80px; bottom: 44px; display: flex; justify-content: space-between; font-size: 20px; color: var(--texto-suave); }
+  .campanha .rodape { color: var(--branco); }
+
+  /* peças comuns */
+  .cartao { border-radius: 19px; }
+  .escuro { background: var(--vinho); color: var(--branco); }
+  .claro { background: var(--rosa); }
+  .bola { display: inline-grid; place-items: center; border-radius: 50%; background: var(--vermelho); flex-shrink: 0; }
+  .bola svg { width: 52%; height: 52%; fill: var(--branco); }
+  .pequeno { font-size: 22px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--texto-suave); }
+  .numero { font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif; font-weight: 900; color: var(--vermelho); line-height: 1; }
+
+  /* ---------- 1. capa ---------- */
+  .capa .topo { position: absolute; left: 96px; top: 88px; display: flex; align-items: center; gap: 30px; }
+  .capa .topo .laco { width: 67px; height: 94px; }
+  .selo { border: 1.5px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .12); border-radius: 99px; padding: 11px 36px; font-size: 22px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; }
+  .capa h1 { position: absolute; left: 96px; top: 232px; font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif; font-weight: 900; font-size: 111px; line-height: .98; letter-spacing: -.02em; }
+  .capa h1 em { font-style: normal; color: var(--coral); }
+  .capa .sub { position: absolute; left: 96px; top: 536px; width: 1000px; font-size: 40px; line-height: 1.3; }
+  .capa .autoria { position: absolute; left: 96px; top: 720px; font-size: 27px; line-height: 1.4; }
+
+  /* ---------- 2. campo de estágio ---------- */
+  .campo .conteudo { display: grid; grid-template-columns: 736px 1fr; gap: 56px; }
+  .campo .sae { padding: 44px 48px; }
+  .campo .sae h3 { font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif; font-size: 44px; margin: 30px 0 18px; }
+  .campo .sae p { font-size: 31px; line-height: 1.4; }
+  .campo .pilares { display: flex; flex-direction: column; gap: 52px; padding-top: 4px; }
+  .pilar { display: flex; gap: 32px; }
+  .pilar h3 { font-size: 33px; color: var(--vinho); margin-bottom: 6px; }
+  .pilar p { font-size: 27px; line-height: 1.35; color: var(--texto-suave); }
+
+  /* ---------- 3. por que este tema ---------- */
+  .dados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; height: 264px; }
+  .dados .cartao { padding: 26px 40px; }
+  .dados .numero { font-size: 62px; margin-bottom: 18px; }
+  .dados p { font-size: 25px; line-height: 1.35; }
+  .fontes { font-size: 18px; font-style: italic; color: var(--texto-suave); margin: 14px 0 0; height: 36px; }
+  .duplas { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; height: 240px; }
+  .duplas .cartao { padding: 34px 40px; }
+  .duplas .cab { display: flex; align-items: center; gap: 24px; margin-bottom: 18px; }
+  .duplas h3 { font-size: 31px; }
+  .duplas .claro h3 { color: var(--vinho); }
+  .duplas p { font-size: 24px; line-height: 1.4; }
+
+  /* ---------- 4. proposta ---------- */
+  .proposta .objetivo { font-size: 29px; line-height: 1.35; margin-top: -16px; }
+  .proposta .colunas { display: grid; grid-template-columns: 672px 1fr; gap: 64px; margin-top: 26px; }
+  .proposta .pequeno { font-size: 20px; margin-bottom: 10px; }
+  .metas { display: flex; flex-direction: column; gap: 24px; }
+  .meta { display: flex; align-items: center; height: 131px; padding: 0 32px; gap: 20px; }
+  .meta .numero { font-size: 58px; width: 156px; flex-shrink: 0; }
+  .meta p { font-size: 27px; line-height: 1.3; }
+  .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .acao { height: 208px; padding: 26px 29px; }
+  .acao h3 { font-size: 29px; margin: 16px 0 4px; }
+  .acao p { font-size: 19px; line-height: 1.3; }
+
+  /* ---------- 5. resultados ---------- */
+  .resultados .conteudo { display: grid; grid-template-columns: 944px 1fr; gap: 32px; height: 584px; }
+  .grafico { background: var(--branco); color: var(--texto); padding: 28px 34px; box-shadow: 0 6px 22px rgba(74, 7, 22, .25); display: flex; flex-direction: column; }
+  .grafico h2 { font-size: 27px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+  .linhas { list-style: none; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+  .linha { display: grid; grid-template-columns: 330px 1fr 92px; align-items: center; gap: 14px; }
+  .linha .texto { font-size: 21px; text-align: right; color: var(--texto); }
+  .linha .trilho { height: 30px; background: #F6F0F1; border-radius: 0 4px 4px 0; position: relative; }
+  .linha .preenchido { position: absolute; inset: 0 auto 0 0; background: var(--vermelho); border-radius: 0 4px 4px 0; transition: width .7s ease; }
+  .linha .pct { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .btn-atualizar { border: 0; background: var(--rosa); color: var(--vermelho); font-weight: 800; font-size: 19px; border-radius: 10px; padding: 6px 14px; cursor: pointer; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; }
+  .kpi { background: var(--branco); color: var(--texto); padding: 22px 20px; box-shadow: 0 6px 22px rgba(74, 7, 22, .25); }
+  .kpi.alerta { background: var(--rosa); }
+  .kpi .r { font-size: 18px; font-weight: 800; color: var(--texto-suave); text-transform: uppercase; line-height: 1.2; min-height: 44px; }
+  .kpi .v { font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif; font-weight: 900; font-size: 50px; color: var(--vinho); margin: 14px 0 10px; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+  .kpi .v small { font-size: .55em; }
+  .kpi.alerta .v { color: var(--vermelho); }
+  .kpi .d { font-size: 20px; color: var(--texto-suave); line-height: 1.3; }
+  .aviso-dados { flex: 1; display: grid; place-items: center; text-align: center; font-size: 24px; color: var(--texto-suave); line-height: 1.4; padding: 0 60px; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #FFD166; outline-offset: 2px; }
+
+  /* ---------- 6. fotos ---------- */
+  .fotos .conteudo { display: grid; grid-template-columns: 728px 1fr 1fr; grid-template-rows: 248px 248px; gap: 32px; height: 528px; top: 224px; }
+  .foto { position: relative; overflow: hidden; border-radius: 14px; background: var(--rosa); border: 2px dashed var(--rosa-borda); display: grid; place-items: center; cursor: pointer; transition: border-color .2s, background .2s; }
+  .foto { -webkit-user-select: none; user-select: none; }
+  .foto:hover, .foto:focus-visible, .foto.arrastando { border-color: var(--vermelho); background: #FFE4E8; outline: none; }
+  .foto:first-child { grid-row: 1 / 3; }
+  .foto:nth-child(2) { grid-column: 2 / 4; }
+  .foto .dica { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; color: var(--vinho-medio); text-align: center; padding: 0 20px; pointer-events: none; }
+  .foto .dica b { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--vermelho); color: var(--branco); font-size: 40px; font-weight: 400; line-height: 1; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .foto.tem-foto { border: 0; cursor: default; }
+  .foto.tem-foto .dica { display: none; }
+  .legenda { position: absolute; left: 80px; top: 772px; font-size: 24px; font-style: italic; color: var(--texto-suave); }
+
+  /* ---------- 7. obrigada ---------- */
+  .fim .laco-topo { position: absolute; left: 96px; top: 136px; width: 80px; height: 112px; }
+  .fim h1 { position: absolute; left: 96px; top: 272px; font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif; font-weight: 900; font-size: 120px; line-height: 1.1; }
+  .fim .frase { position: absolute; left: 96px; top: 464px; width: 840px; font-size: 40px; line-height: 1.3; }
+  .fim .creditos { position: absolute; left: 96px; top: 720px; font-size: 27px; line-height: 1.4; }
+  .fim .creditos a { color: inherit; font-weight: 700; text-decoration: none; }
+  .fim .creditos a:hover { text-decoration: underline; }
+  .fim .qr { position: absolute; left: 1072px; top: 168px; width: 416px; height: 416px; padding: 24px; background: var(--branco); border-radius: 29px; box-shadow: 0 6px 24px rgba(0, 0, 0, .3); }
+  .fim .qr img { width: 100%; height: 100%; display: block; }
+  .fim .chamada { position: absolute; left: 1024px; top: 608px; width: 512px; text-align: center; }
+  .fim .chamada b { display: block; font-size: 33px; }
+  .fim .chamada span { font-size: 24px; }
+
+  /* ---------- controles ---------- */
+  .controles {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 6px; background: rgba(26, 2, 8, .72); color: #fff;
+    border-radius: 99px; padding: 5px; font-size: 14px; z-index: 5; transition: opacity .3s;
+  }
+  .controles button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 20px; cursor: pointer; line-height: 1; }
+  .controles button:hover { background: rgba(255, 255, 255, .15); }
+  .controles .contador { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+  body.ocioso .controles { opacity: 0; }
+  body.ocioso { cursor: none; }
+
+  /* ---------- impressão / PDF: um slide por página ---------- */
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { height: auto; overflow: visible; background: none; }
+    .palco { position: static; transform: none; width: auto; height: auto; }
+    .slide { display: block !important; position: relative; width: 1600px; height: 900px; animation: none !important; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .controles { display: none !important; }
+    .foto:not(.tem-foto) .dica { visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-laco" viewBox="0 0 100 140"><path fill-rule="evenodd" d="M50 8C28 8 24 36 35 56L10 124l19 7 21-55 21 55 19-7-25-68C76 36 72 8 50 8Zm0 16c11 0 11 17 5 27l-5 8-5-8c-6-10-6-27 5-27Z"/></symbol>
+  <!-- Ícones: Font Awesome Free (CC BY 4.0) -->
+  <symbol id="i-hospital" viewBox="0 0 448 512"><path d="M448 492v20H0v-20c0-6.627 5.373-12 12-12h20V120c0-13.255 10.745-24 24-24h88V24c0-13.255 10.745-24 24-24h112c13.255 0 24 10.745 24 24v72h88c13.255 0 24 10.745 24 24v360h20c6.627 0 12 5.373 12 12zM308 192h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12v-40c0-6.627-5.373-12-12-12zm-168 64h40c6.627 0 12-5.373 12-12v-40c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12zm104 128h-40c-6.627 0-12 5.373-12 12v84h64v-84c0-6.627-5.373-12-12-12zm64-96h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12v-40c0-6.627-5.373-12-12-12zm-116 12c0-6.627-5.373-12-12-12h-40c-6.627 0-12 5.373-12 12v40c0 6.627 5.373 12 12 12h40c6.627 0 12-5.373 12-12v-40zM182 96h26v26a6 6 0 0 0 6 6h20a6 6 0 0 0 6-6V96h26a6 6 0 0 0 6-6V70a6 6 0 0 0-6-6h-26V38a6 6 0 0 0-6-6h-20a6 6 0 0 0-6 6v26h-26a6 6 0 0 0-6 6v20a6 6 0 0 0 6 6z"/></symbol>
+  <symbol id="i-acolhe" viewBox="0 0 576 512"><path d="M275.3 250.5c7 7.4 18.4 7.4 25.5 0l108.9-114.2c31.6-33.2 29.8-88.2-5.6-118.8-30.8-26.7-76.7-21.9-104.9 7.7L288 36.9l-11.1-11.6C248.7-4.4 202.8-9.2 172 17.5c-35.3 30.6-37.2 85.6-5.6 118.8l108.9 114.2zm290 77.6c-11.8-10.7-30.2-10-42.6 0L430.3 402c-11.3 9.1-25.4 14-40 14H272c-8.8 0-16-7.2-16-16s7.2-16 16-16h78.3c15.9 0 30.7-10.9 33.3-26.6 3.3-20-12.1-37.4-31.6-37.4H192c-27 0-53.1 9.3-74.1 26.3L71.4 384H16c-8.8 0-16 7.2-16 16v96c0 8.8 7.2 16 16 16h356.8c14.5 0 28.6-4.9 40-14L564 377c15.2-12.1 16.4-35.3 1.3-48.9z"/></symbol>
+  <symbol id="i-sigilo" viewBox="0 0 640 512"><path d="M622.3 271.1l-115.2-45c-4.1-1.6-12.6-3.7-22.2 0l-115.2 45c-10.7 4.2-17.7 14-17.7 24.9 0 111.6 68.7 188.8 132.9 213.9 9.6 3.7 18 1.6 22.2 0C558.4 489.9 640 420.5 640 296c0-10.9-7-20.7-17.7-24.9zM496 462.4V273.3l95.5 37.3c-5.6 87.1-60.9 135.4-95.5 151.8zM224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm96 40c0-2.5.8-4.8 1.1-7.2-2.5-.1-4.9-.8-7.5-.8h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c6.8 0 13.3-1.5 19.2-4-54-42.9-99.2-116.7-99.2-212z"/></symbol>
+  <symbol id="i-conversa" viewBox="0 0 576 512"><path d="M416 192c0-88.4-93.1-160-208-160S0 103.6 0 192c0 34.3 14.1 65.9 38 92-13.4 30.2-35.5 54.2-35.8 54.5-2.2 2.3-2.8 5.7-1.5 8.7S4.8 352 8 352c36.6 0 66.9-12.3 88.7-25 32.2 15.7 70.3 25 111.3 25 114.9 0 208-71.6 208-160zm122 220c23.9-26 38-57.7 38-92 0-66.9-53.5-124.2-129.3-148.1.9 6.6 1.3 13.3 1.3 20.1 0 105.9-107.7 192-240 192-10.8 0-21.3-.8-31.7-1.9C207.8 439.6 281.8 480 368 480c41 0 79.1-9.2 111.3-25 21.8 12.7 52.1 25 88.7 25 3.2 0 6.1-1.9 7.3-4.8 1.3-2.9.7-6.3-1.5-8.7-.3-.3-22.4-24.2-35.8-54.5z"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 448 512"><path d="M0 224h192V32H0v192zM64 96h64v64H64V96zm192-64v192h192V32H256zm128 128h-64V96h64v64zM0 480h192V288H0v192zm64-128h64v64H64v-64zm352-64h32v128h-96v-32h-32v96h-64V288h96v32h64v-32zm0 160h32v32h-32v-32zm-64 0h32v32h-32v-32z"/></symbol>
+  <symbol id="i-celular" viewBox="0 0 320 512"><path d="M272 0H48C21.5 0 0 21.5 0 48v416c0 26.5 21.5 48 48 48h224c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48zM160 480c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm112-108c0 6.6-5.4 12-12 12H60c-6.6 0-12-5.4-12-12V60c0-6.6 5.4-12 12-12h200c6.6 0 12 5.4 12 12v312z"/></symbol>
+  <symbol id="i-avalia" viewBox="0 0 384 512"><path d="M336 64h-80c0-35.3-28.7-64-64-64s-64 28.7-64 64H48C21.5 64 0 85.5 0 112v352c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48zM192 40c13.3 0 24 10.7 24 24s-10.7 24-24 24-24-10.7-24-24 10.7-24 24-24zm121.2 231.8l-143 141.8c-4.7 4.7-12.3 4.6-17-.1l-82.6-83.3c-4.7-4.7-4.6-12.3.1-17L99.1 285c4.7-4.7 12.3-4.6 17 .1l46 46.4 106-105.2c4.7-4.7 12.3-4.6 17 .1l28.2 28.4c4.7 4.8 4.6 12.3-.1 17z"/></symbol>
+  <symbol id="i-pessoas" viewBox="0 0 640 512"><path d="M192 256c61.9 0 112-50.1 112-112S253.9 32 192 32 80 82.1 80 144s50.1 112 112 112zm76.8 32h-8.3c-20.8 10-43.9 16-68.5 16s-47.6-6-68.5-16h-8.3C51.6 288 0 339.6 0 403.2V432c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48v-28.8c0-63.6-51.6-115.2-115.2-115.2zM480 256c53 0 96-43 96-96s-43-96-96-96-96 43-96 96 43 96 96 96zm48 32h-3.8c-13.9 4.8-28.6 8-44.2 8s-30.3-3.2-44.2-8H432c-20.4 0-39.2 5.9-55.7 15.4 24.4 26.3 39.7 61.2 39.7 99.8v38.4c0 2.2-.5 4.3-.6 6.4H592c26.5 0 48-21.5 48-48 0-61.9-50.1-112-112-112z"/></symbol>
+  <symbol id="i-lei" viewBox="0 0 640 512"><path d="M256 336h-.02c0-16.18 1.34-8.73-85.05-181.51-17.65-35.29-68.19-35.36-85.87 0C-2.06 328.75.02 320.33.02 336H0c0 44.18 57.31 80 128 80s128-35.82 128-80zM128 176l72 144H56l72-144zm511.98 160c0-16.18 1.34-8.73-85.05-181.51-17.65-35.29-68.19-35.36-85.87 0-87.12 174.26-85.04 165.84-85.04 181.51H384c0 44.18 57.31 80 128 80s128-35.82 128-80h-.02zM440 320l72-144 72 144H440zm88 128H352V153.25c23.51-10.29 41.16-31.48 46.39-57.25H528c8.84 0 16-7.16 16-16V48c0-8.84-7.16-16-16-16H383.64C369.04 12.68 346.09 0 320 0s-49.04 12.68-63.64 32H112c-8.84 0-16 7.16-16 16v32c0 8.84 7.16 16 16 16h129.61c5.23 25.76 22.87 46.96 46.39 57.25V448H112c-8.84 0-16 7.16-16 16v32c0 8.84 7.16 16 16 16h416c8.84 0 16-7.16 16-16v-32c0-8.84-7.16-16-16-16z"/></symbol>
+</svg>
+
+<main class="palco" id="palco" aria-roledescription="apresentação">
+
+  <!-- 1. CAPA -->
+  <section class="slide campanha capa" aria-label="Slide 1: capa">
+    <svg class="marca-laco" viewBox="0 0 100 140" aria-hidden="true"><use href="#i-laco"/></svg>
+    <div class="topo">
+      <svg class="laco" aria-hidden="true"><use href="#i-laco"/></svg>
+      <span class="selo">Projeto de intervenção</span>
+    </div>
+    <h1>Informação<br>que <em>acolhe</em></h1>
+    <p class="sub">Enfrentamento da desinformação e do estigma relacionados ao HIV/aids</p>
+    <p class="autoria"><b>Ester Santos da Silva Carneiro</b><br>Supervisão de Estágio em Serviço Social II · UECE · Fortaleza, 2026</p>
+  </section>
+
+  <!-- 2. CAMPO DE ESTÁGIO -->
+  <section class="slide campo" aria-label="Slide 2: campo de estágio">
+    <p class="rotulo">Campo de estágio</p>
+    <h2 class="titulo">Policlínica Dr. José Eloy da Costa Filho</h2>
+    <div class="conteudo">
+      <div class="cartao escuro sae">
+        <span class="bola" style="width:99px;height:99px"><svg><use href="#i-hospital"/></svg></span>
+        <h3>O que é o SAE?</h3>
+        <p>Serviço de Atendimento Especializado da rede SUS, na Policlínica em Fortaleza-CE. Acompanha pessoas vivendo com HIV/aids, outras ISTs e hepatites virais.</p>
+      </div>
+      <div class="pilares">
+        <div class="pilar"><span class="bola" style="width:88px;height:88px"><svg><use href="#i-acolhe"/></svg></span><div><h3>Integral e gratuito</h3><p>Atendimento completo pelo SUS, do diagnóstico ao tratamento.</p></div></div>
+        <div class="pilar"><span class="bola" style="width:88px;height:88px"><svg><use href="#i-sigilo"/></svg></span><div><h3>Sigiloso</h3><p>O sigilo sobre a condição é um direito garantido em lei.</p></div></div>
+        <div class="pilar"><span class="bola" style="width:88px;height:88px"><svg><use href="#i-pessoas"/></svg></span><div><h3>Supervisão</h3><p>Michelle André da Silva (CRESS 5239) e Jane Meyre Silva Costa (CRESS 3732)</p></div></div>
+      </div>
+    </div>
+    <div class="rodape"><span>Informação que acolhe · Ester Santos</span><span>2</span></div>
+  </section>
+
+  <!-- 3. POR QUE ESTE TEMA -->
+  <section class="slide tema" aria-label="Slide 3: por que este tema">
+    <p class="rotulo">Por que este tema</p>
+    <h2 class="titulo">O estigma ainda afasta do cuidado</h2>
+    <div class="conteudo">
+      <div class="dados">
+        <div class="cartao claro"><div class="numero">1.679.622</div><p>pessoas vivendo com HIV ou aids registradas no Brasil (1980 a set/2025)</p></div>
+        <div class="cartao claro"><div class="numero">50.367</div><p>delas no Ceará</p></div>
+        <div class="cartao claro"><div class="numero">64,1%</div><p>das pessoas vivendo com HIV já sofreram discriminação, inclusive na saúde</p></div>
+      </div>
+      <p class="fontes">Fontes: Boletim Epidemiológico HIV e Aids 2025 (Ministério da Saúde); Índice de Estigma (UNAIDS, 2019)</p>
+      <div class="duplas">
+        <div class="cartao escuro">
+          <div class="cab"><span class="bola" style="width:80px;height:80px"><svg><use href="#i-conversa"/></svg></span><h3>Mitos alimentam o preconceito</h3></div>
+          <p>“Pega no abraço”, “é de um grupo só”: a desinformação circula rápido nas redes e vira discriminação.</p>
+        </div>
+        <div class="cartao claro">
+          <div class="cab"><span class="bola" style="width:80px;height:80px"><svg><use href="#i-lei"/></svg></span><h3>Informação é direito</h3></div>
+          <p>Discriminar é crime (Lei 12.984/2014) e o sigilo é garantido (Lei 14.289/2022). Indetectável = Intransmissível.</p>
+        </div>
+      </div>
+    </div>
+    <div class="rodape"><span>Informação que acolhe · Ester Santos</span><span>3</span></div>
+  </section>
+
+  <!-- 4. PROPOSTA -->
+  <section class="slide proposta" aria-label="Slide 4: proposta de intervenção">
+    <p class="rotulo">Proposta de intervenção</p>
+    <h2 class="titulo">Ações educativas que acolhem</h2>
+    <div class="conteudo">
+      <p class="objetivo">Objetivo: levar informação qualificada sobre transmissão, prevenção e tratamento, refletir sobre o preconceito e divulgar os direitos das pessoas vivendo com HIV/aids.</p>
+      <div class="colunas">
+        <div>
+          <p class="pequeno">Metas</p>
+          <div class="metas">
+            <div class="cartao claro meta"><span class="numero">3</span><p>ações educativas, com 30 participantes ou mais</p></div>
+            <div class="cartao claro meta"><span class="numero">70%</span><p>reconhecem que discriminar viola direitos</p></div>
+            <div class="cartao claro meta"><span class="numero">50</span><p>materiais informativos distribuídos</p></div>
+          </div>
+        </div>
+        <div>
+          <p class="pequeno">Como</p>
+          <div class="acoes">
+            <div class="cartao escuro acao"><span class="bola" style="width:70px;height:70px"><svg><use href="#i-conversa"/></svg></span><h3>Sala de espera</h3><p>Dinâmica “Mito ou Verdade?”</p></div>
+            <div class="cartao escuro acao"><span class="bola" style="width:70px;height:70px"><svg><use href="#i-qr"/></svg></span><h3>Panfletos</h3><p>Com QR code para o site</p></div>
+            <div class="cartao escuro acao"><span class="bola" style="width:70px;height:70px"><svg><use href="#i-celular"/></svg></span><h3>Quiz online</h3><p>Anônimo, sem dados pessoais</p></div>
+            <div class="cartao escuro acao"><span class="bola" style="width:70px;height:70px"><svg><use href="#i-avalia"/></svg></span><h3>Avaliação</h3><p>Ficha anônima de opinião</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rodape"><span>Informação que acolhe · Ester Santos</span><span>4</span></div>
+  </section>
+
+  <!-- 5. RESULTADOS -->
+  <section class="slide campanha resultados" aria-label="Slide 5: resultados do quiz">
+    <p class="rotulo">Resultados do quiz</p>
+    <h2 class="titulo">O que o público sabe sobre HIV</h2>
+    <div class="conteudo">
+      <div class="cartao grafico">
+        <h2><span>% de acerto por afirmação</span><button class="btn-atualizar" id="btn-atualizar" type="button" hidden>↻ Atualizar</button></h2>
+        <p class="aviso-dados" id="aviso-dados">Carregando os resultados…</p>
+        <ol class="linhas" id="linhas" hidden></ol>
+      </div>
+      <div class="kpis">
+        <div class="cartao kpi"><div class="r">Participantes</div><div class="v" id="k-total">—</div><div class="d">pessoas responderam</div></div>
+        <div class="cartao kpi"><div class="r">Média</div><div class="v" id="k-media">—</div><div class="d">acertos por pessoa</div></div>
+        <div class="cartao kpi"><div class="r">Acerto geral</div><div class="v" id="k-geral">—</div><div class="d">de respostas certas</div></div>
+        <div class="cartao kpi alerta"><div class="r">Mais desinformação</div><div class="v" id="k-pior">—</div><div class="d" id="k-pior-d">afirmação com menos acertos</div></div>
+      </div>
+    </div>
+    <div class="rodape"><span id="fonte-dados">Respostas anônimas em dezembro-vermelho.vercel.app</span><span>5</span></div>
+  </section>
+
+  <!-- 6. FOTOS -->
+  <section class="slide fotos" aria-label="Slide 6: fotos da ação">
+    <p class="rotulo">A ação na Policlínica</p>
+    <h2 class="titulo">Sala de espera educativa</h2>
+    <div class="conteudo">
+      <div class="foto" data-n="1" role="button" tabindex="0" aria-label="Foto 1: clique para escolher uma foto"><span class="dica"><b>+</b>Clique para adicionar uma foto</span></div>
+      <div class="foto" data-n="2" role="button" tabindex="0" aria-label="Foto 2: clique para escolher uma foto"><span class="dica"><b>+</b>Clique para adicionar uma foto</span></div>
+      <div class="foto" data-n="3" role="button" tabindex="0" aria-label="Foto 3: clique para escolher uma foto"><span class="dica"><b>+</b>Clique para adicionar uma foto</span></div>
+      <div class="foto" data-n="4" role="button" tabindex="0" aria-label="Foto 4: clique para escolher uma foto"><span class="dica"><b>+</b>Clique para adicionar uma foto</span></div>
+    </div>
+    <input type="file" id="escolher-foto" accept="image/*" hidden>
+    <p class="legenda">Policlínica Dr. José Eloy · Dezembro Vermelho 2026</p>
+    <div class="rodape"><span>Informação que acolhe · Ester Santos</span><span>6</span></div>
+  </section>
+
+  <!-- 7. OBRIGADA -->
+  <section class="slide campanha fim" aria-label="Slide 7: encerramento">
+    <svg class="marca-laco" viewBox="0 0 100 140" aria-hidden="true"><use href="#i-laco"/></svg>
+    <svg class="laco laco-topo" aria-hidden="true"><use href="#i-laco"/></svg>
+    <h1>Obrigada!</h1>
+    <p class="frase">Informação que acolhe também previne, cuida e garante direitos.</p>
+    <p class="creditos"><b>Ester Santos da Silva Carneiro</b><br>Serviço Social · UECE · Site e quiz por Thalison Cidrack · <a href="https://instagram.com/cidrack.dev" target="_blank" rel="noreferrer">@cidrack.dev</a></p>
+    <div class="qr"><img src="qrcode.svg" alt="QR code para dezembro-vermelho.vercel.app"></div>
+    <p class="chamada"><b>Faça o quiz</b><span>dezembro-vermelho.vercel.app</span></p>
+  </section>
+</main>
+
+<nav class="controles" aria-label="Navegação dos slides">
+  <button type="button" id="ant" aria-label="Slide anterior">‹</button>
+  <span class="contador" id="contador" aria-live="polite">1 / 7</span>
+  <button type="button" id="prox" aria-label="Próximo slide">›</button>
+  <button type="button" id="cheia" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
+</nav>
+
+<script>
+  // ---------- navegação ----------
+  const slides = [...document.querySelectorAll(".slide")];
+  const palco = document.getElementById("palco");
+  let atual = 0;
+
+  function ajustarEscala() {
+    const e = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    document.documentElement.style.setProperty("--escala", e);
+  }
+  function ir(n) {
+    atual = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle("ativo", i === atual));
+    document.getElementById("contador").textContent = `${atual + 1} / ${slides.length}`;
+    history.replaceState(null, "", "#" + (atual + 1));
+    if (slides[atual].classList.contains("resultados")) atualizarResultados();
+  }
+  const lerHash = () => (parseInt(location.hash.slice(1), 10) || 1) - 1;
+
+  window.addEventListener("resize", ajustarEscala);
+  window.addEventListener("hashchange", () => ir(lerHash()));
+  document.getElementById("ant").addEventListener("click", () => ir(atual - 1));
+  document.getElementById("prox").addEventListener("click", () => ir(atual + 1));
+  document.getElementById("cheia").addEventListener("click", telaCheia);
+
+  function telaCheia() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  }
+  const interativo = (el) => el.closest("input, button, a, form, label, .controles, .foto");
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); ir(atual + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); ir(atual - 1); }
+    else if (e.key === "Home") ir(0);
+    else if (e.key === "End") ir(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") telaCheia();
+  });
+
+  // clique: terço esquerdo volta, o resto avança
+  palco.addEventListener("click", (e) => {
+    if (interativo(e.target)) return;
+    ir(e.clientX < window.innerWidth / 3 ? atual - 1 : atual + 1);
+  });
+
+  // deslizar no celular
+  let toqueX = null;
+  palco.addEventListener("touchstart", (e) => { toqueX = e.touches[0].clientX; }, { passive: true });
+  palco.addEventListener("touchend", (e) => {
+    if (toqueX === null) return;
+    const dx = e.changedTouches[0].clientX - toqueX;
+    toqueX = null;
+    if (Math.abs(dx) > 50) { e.preventDefault(); ir(dx < 0 ? atual + 1 : atual - 1); }
+  });
+
+  // esconde controles e cursor quando o mouse fica parado
+  let ocioso;
+  function acordar() {
+    document.body.classList.remove("ocioso");
+    clearTimeout(ocioso);
+    ocioso = setTimeout(() => document.body.classList.add("ocioso"), 2500);
+  }
+  document.addEventListener("mousemove", acordar);
+  document.addEventListener("touchstart", acordar, { passive: true });
+  acordar();
+
+  // ---------- fotos: clique na moldura, escolha a foto ----------
+  // As fotos escolhidas ficam guardadas só neste navegador (IndexedDB), não vão para o site.
+  // Sem foto escolhida, a moldura tenta fotos/fotoN.jpg do site e, se não houver, fica vazia.
+  const BANCO = "apresentacao-fotos";
+  function abrirBanco() {
+    return new Promise((ok, erro) => {
+      const req = indexedDB.open(BANCO, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("fotos");
+      req.onsuccess = () => ok(req.result);
+      req.onerror = () => erro(req.error);
+    });
+  }
+  async function guardar(n, blob) {
+    const db = await abrirBanco();
+    return new Promise((ok, erro) => {
+      const tx = db.transaction("fotos", "readwrite");
+      blob ? tx.objectStore("fotos").put(blob, n) : tx.objectStore("fotos").delete(n);
+      tx.oncomplete = ok; tx.onerror = () => erro(tx.error);
+    });
+  }
+  async function ler(n) {
+    const db = await abrirBanco();
+    return new Promise((ok) => {
+      const req = db.transaction("fotos").objectStore("fotos").get(n);
+      req.onsuccess = () => ok(req.result || null);
+      req.onerror = () => ok(null);
+    });
+  }
+  // Reduz para no máximo 1920px, para caber bem no navegador e abrir rápido
+  async function reduzir(arquivo) {
+    const img = await createImageBitmap(arquivo);
+    const f = Math.min(1, 1920 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * f); c.height = Math.round(img.height * f);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.88));
+  }
+  function exibir(moldura, src) {
+    const n = moldura.dataset.n;
+    const marcar = (temFoto) => {
+      moldura.classList.toggle("tem-foto", temFoto);
+      moldura.title = temFoto ? "Clique duas vezes para remover a foto" : "";
+      moldura.setAttribute("aria-label", temFoto
+        ? `Foto ${n}. Clique duas vezes ou aperte Delete para remover`
+        : `Foto ${n}: clique para escolher uma foto`);
+    };
+    moldura.querySelector("img")?.remove();
+    marcar(false);
+    if (!src) return;
+    const img = new Image();
+    img.alt = "Ação educativa na sala de espera, foto " + n;
+    img.onload = () => marcar(true);
+    img.onerror = () => img.remove();
+    img.src = src;
+    moldura.prepend(img);
+  }
+  async function usarArquivo(moldura, arquivo) {
+    if (!arquivo || !arquivo.type.startsWith("image/")) return;
+    let blob = arquivo;
+    try { blob = await reduzir(arquivo); } catch { /* formato que o navegador não reduz: guarda como veio */ }
+    exibir(moldura, URL.createObjectURL(blob));
+    try { await guardar(moldura.dataset.n, blob); } catch { /* sem IndexedDB: a foto vale só até fechar a página */ }
+  }
+
+  const seletor = document.getElementById("escolher-foto");
+  let molduraEscolhida = null;
+  seletor.addEventListener("change", () => {
+    if (molduraEscolhida) usarArquivo(molduraEscolhida, seletor.files[0]);
+    seletor.value = "";
+  });
+  document.querySelectorAll(".foto").forEach(async (moldura) => {
+    const temFoto = () => moldura.classList.contains("tem-foto");
+    const escolher = () => { molduraEscolhida = moldura; seletor.click(); };
+    const remover = async () => {
+      exibir(moldura, null);
+      try { await guardar(moldura.dataset.n, null); } catch {}
+    };
+    // Vazia: um clique escolhe a foto. Com foto: um clique não faz nada e o clique duplo remove.
+    moldura.addEventListener("click", () => { if (!temFoto()) escolher(); });
+    moldura.addEventListener("dblclick", (e) => { if (temFoto()) { e.preventDefault(); remover(); } });
+    moldura.addEventListener("keydown", (e) => {
+      if (e.target !== moldura) return;
+      if ((e.key === "Enter" || e.key === " ") && !temFoto()) { e.preventDefault(); e.stopPropagation(); escolher(); }
+      else if (e.key === "Delete" && temFoto()) { e.preventDefault(); e.stopPropagation(); remover(); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); }
+    });
+    moldura.addEventListener("dragover", (e) => { e.preventDefault(); moldura.classList.add("arrastando"); });
+    moldura.addEventListener("dragleave", () => moldura.classList.remove("arrastando"));
+    moldura.addEventListener("drop", (e) => {
+      e.preventDefault(); moldura.classList.remove("arrastando");
+      usarArquivo(moldura, e.dataTransfer.files[0]);
+    });
+
+    let blob = null;
+    try { blob = await ler(moldura.dataset.n); } catch {}
+    exibir(moldura, blob ? URL.createObjectURL(blob) : `fotos/foto${moldura.dataset.n}.jpg`);
+  });
+
+  // ---------- resultados do quiz (públicos, sem senha: /api/apresentacao) ----------
+  const ROTULOS = [
+    "HIV e aids são a mesma coisa",
+    "Indetectável = intransmissível",
+    "HIV passa por abraço ou talheres",
+    "Mosquito transmite HIV",
+    "Só testa quem tem sintomas",
+    "Teste rápido gratuito no SUS",
+    "Sífilis tem cura no SUS",
+    "Após risco, só resta esperar",
+    "PrEP previne o HIV",
+    "Gestante pode ter bebê sem HIV"
+  ];
+  const el = (id) => document.getElementById(id);
+  const fmt = (n, casas = 1) => Number(n).toLocaleString("pt-BR", { maximumFractionDigits: casas });
+
+  let carregando = null;
+  function atualizarResultados() {
+    if (carregando) return carregando;
+    el("btn-atualizar").disabled = true;
+    carregando = fetch("/api/apresentacao", { cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(mostrar)
+      .catch(() => {
+        if (el("linhas").hidden) el("aviso-dados").textContent = "Não foi possível carregar os resultados agora. Verifique a internet e clique em ↻ Atualizar.";
+        el("btn-atualizar").hidden = false;
+      })
+      .finally(() => { carregando = null; el("btn-atualizar").disabled = false; });
+    return carregando;
+  }
+
+  function mostrar(d) {
+    el("aviso-dados").hidden = true;
+    el("linhas").hidden = false;
+    el("btn-atualizar").hidden = false;
+    const pergs = d.perguntas || [];
+    const ordenadas = [...pergs].sort((a, b) => a.pct_acerto - b.pct_acerto);
+    const geral = pergs.length ? pergs.reduce((t, p) => t + p.pct_acerto, 0) / pergs.length : 0;
+    const pior = ordenadas[0];
+
+    el("k-total").textContent = fmt(d.total, 0);
+    el("k-media").innerHTML = `${fmt(d.media)}<small> /10</small>`;
+    el("k-geral").textContent = fmt(geral) + "%";
+    el("k-pior").textContent = d.total && pior ? fmt(pior.pct_acerto) + "%" : "—";
+    el("k-pior-d").textContent = d.total && pior ? `acertaram “${ROTULOS[pior.numero - 1]}”` : "afirmação com menos acertos";
+
+    el("linhas").innerHTML = ordenadas.map((p) => `
+      <li class="linha" aria-label="${ROTULOS[p.numero - 1]}: ${fmt(p.pct_acerto)}% de acerto">
+        <span class="texto">${ROTULOS[p.numero - 1]}</span>
+        <span class="trilho"><span class="preenchido" style="width:0" data-largura="${p.pct_acerto}"></span></span>
+        <span class="pct">${fmt(p.pct_acerto)}%</span>
+      </li>`).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el("linhas").querySelectorAll(".preenchido").forEach((b) => (b.style.width = b.dataset.largura + "%"));
+    }));
+    const quando = new Date(d.atualizado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    el("fonte-dados").textContent = `Respostas anônimas em dezembro-vermelho.vercel.app · atualizado em ${quando}`;
+  }
+
+  el("btn-atualizar").addEventListener("click", atualizarResultados);
+
+  ajustarEscala();
+  ir(lerHash());
+  atualizarResultados();
+</script>
+</body>
+</html>
