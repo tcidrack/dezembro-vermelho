@@ -130,6 +130,8 @@
   .kpis { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; }
   .kpi { background: var(--branco); color: var(--texto); padding: 22px 20px; box-shadow: 0 6px 22px rgba(74, 7, 22, .25); }
   .kpi.alerta { background: var(--rosa); }
+  .kpi.novo { animation: novo 1.6s ease; }
+  @keyframes novo { 0%, 40% { box-shadow: 0 0 0 6px var(--coral), 0 6px 22px rgba(74, 7, 22, .25); } 100% { box-shadow: 0 6px 22px rgba(74, 7, 22, .25); } }
   .kpi .r { font-size: 18px; font-weight: 800; color: var(--texto-suave); text-transform: uppercase; line-height: 1.2; min-height: 44px; }
   .kpi .v { font-family: "Segoe UI Black", "Segoe UI", system-ui, sans-serif; font-weight: 900; font-size: 50px; color: var(--vinho); margin: 14px 0 10px; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
   .kpi .v small { font-size: .55em; }
@@ -362,6 +364,7 @@
     document.getElementById("contador").textContent = `${atual + 1} / ${slides.length}`;
     history.replaceState(null, "", "#" + (atual + 1));
     if (slides[atual].classList.contains("resultados")) atualizarResultados();
+    controlarAuto();
   }
   const lerHash = () => (parseInt(location.hash.slice(1), 10) || 1) - 1;
 
@@ -528,22 +531,42 @@
   const el = (id) => document.getElementById(id);
   const fmt = (n, casas = 1) => Number(n).toLocaleString("pt-BR", { maximumFractionDigits: casas });
 
-  let carregando = null;
+  // Busca os números no banco. Enquanto o slide 5 está na tela, repete a cada 10 segundos.
+  const INTERVALO = 10000;
+  let carregando = null, timer = null, ultimo = null;
   function atualizarResultados() {
     if (carregando) return carregando;
     el("btn-atualizar").disabled = true;
-    carregando = fetch("/api/apresentacao", { cache: "no-store" })
+    carregando = fetch("/api/apresentacao?t=" + Date.now(), { cache: "no-store" })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(mostrar)
       .catch(() => {
+        // Se já há números na tela, mantém (a próxima tentativa vem em 10 s)
         if (el("linhas").hidden) el("aviso-dados").textContent = "Não foi possível carregar os resultados agora. Verifique a internet e clique em ↻ Atualizar.";
         el("btn-atualizar").hidden = false;
       })
       .finally(() => { carregando = null; el("btn-atualizar").disabled = false; });
     return carregando;
   }
+  function controlarAuto() {
+    const ligar = slides[atual].classList.contains("resultados") && document.visibilityState === "visible";
+    if (ligar && !timer) timer = setInterval(atualizarResultados, INTERVALO);
+    if (!ligar && timer) { clearInterval(timer); timer = null; }
+  }
+  document.addEventListener("visibilitychange", () => {
+    controlarAuto();
+    if (document.visibilityState === "visible" && slides[atual].classList.contains("resultados")) atualizarResultados();
+  });
 
   function mostrar(d) {
+    const hora = new Date(d.atualizado_em).toLocaleTimeString("pt-BR", { timeZone: "America/Fortaleza" });
+    el("fonte-dados").textContent = `Respostas anônimas em dezembro-vermelho.vercel.app · atualizado às ${hora}`;
+    const assinatura = JSON.stringify([d.total, d.media, d.perguntas]);
+    if (assinatura === ultimo) return; // nada mudou: não redesenha
+    const primeiraVez = ultimo === null;
+    const totalAntes = ultimo ? JSON.parse(ultimo)[0] : null;
+    ultimo = assinatura;
+
     el("aviso-dados").hidden = true;
     el("linhas").hidden = false;
     el("btn-atualizar").hidden = false;
@@ -557,18 +580,23 @@
     el("k-geral").textContent = fmt(geral) + "%";
     el("k-pior").textContent = d.total && pior ? fmt(pior.pct_acerto) + "%" : "—";
     el("k-pior-d").textContent = d.total && pior ? `acertaram “${ROTULOS[pior.numero - 1]}”` : "afirmação com menos acertos";
+    if (!primeiraVez && d.total !== totalAntes) {
+      const k = el("k-total").closest(".kpi");
+      k.classList.remove("novo"); void k.offsetWidth; k.classList.add("novo");
+    }
 
+    // Barras: começam na largura anterior (ou em zero na primeira vez) e deslizam até a nova
+    const antes = {};
+    el("linhas").querySelectorAll(".linha").forEach((li) => { antes[li.dataset.n] = li.querySelector(".preenchido").style.width; });
     el("linhas").innerHTML = ordenadas.map((p) => `
-      <li class="linha" aria-label="${ROTULOS[p.numero - 1]}: ${fmt(p.pct_acerto)}% de acerto">
+      <li class="linha" data-n="${p.numero}" aria-label="${ROTULOS[p.numero - 1]}: ${fmt(p.pct_acerto)}% de acerto">
         <span class="texto">${ROTULOS[p.numero - 1]}</span>
-        <span class="trilho"><span class="preenchido" style="width:0" data-largura="${p.pct_acerto}"></span></span>
+        <span class="trilho"><span class="preenchido" style="width:${antes[p.numero] || 0}" data-largura="${p.pct_acerto}"></span></span>
         <span class="pct">${fmt(p.pct_acerto)}%</span>
       </li>`).join("");
     requestAnimationFrame(() => requestAnimationFrame(() => {
       el("linhas").querySelectorAll(".preenchido").forEach((b) => (b.style.width = b.dataset.largura + "%"));
     }));
-    const quando = new Date(d.atualizado_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
-    el("fonte-dados").textContent = `Respostas anônimas em dezembro-vermelho.vercel.app · atualizado em ${quando}`;
   }
 
   el("btn-atualizar").addEventListener("click", atualizarResultados);

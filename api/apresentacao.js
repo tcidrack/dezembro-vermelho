@@ -6,7 +6,7 @@
 import { buscarEstatisticas } from "./_estatisticas.js";
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=60");
+  res.setHeader("Cache-Control", "no-store"); // sempre direto do banco: o slide atualiza a cada 10 s
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ erro: "Método não permitido" });
